@@ -1061,6 +1061,115 @@ footer .social:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 v
   .btn [lang="th"] { white-space: nowrap; }
   .split .panel, .split.rev .panel, .term:nth-child(even) { rotate: 0deg; translate: none; }
 }
+
+/* ---------- Dec 2026 interactive demos & accessibility ---------- */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+.tabs button { position: relative; }
+.tabs button[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 10px 3px;
+  border-block-end: 2px solid currentColor;
+  opacity: .55;
+}
+.mp button.btn, .ui button.btn {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  line-height: 1.25;
+  box-shadow: none;
+  translate: none;
+  transition: background .15s, opacity .15s;
+}
+.mp button.btn:hover, .ui button.btn:hover { transform: none; translate: none; box-shadow: none; filter: brightness(1.08); }
+.mp button.btn:active, .ui button.btn:active { translate: none; box-shadow: none; opacity: .88; }
+.mp button.btn:focus-visible, .mp .undo-btn:focus-visible, .mp .ex-btn:focus-visible, .ui button.sw:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+.mp .btn.mini { padding: 3px 8px; }
+.mp .btn.prominent.sm-act {
+  font-size: 10px;
+  font-weight: 500;
+  padding: 3px 9px;
+  border-radius: 5px;
+  background: var(--blue);
+  color: #fff;
+}
+.mp .btn.copied { color: var(--green) !important; background: rgba(48, 209, 88, .18) !important; }
+.mp .btn .ret { font-family: ui-monospace, SFMono-Regular, monospace; font-size: 9px; opacity: .85; margin-left: 2px; }
+.mp-actions { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.mp-actions .sp { flex: 1; }
+.mp-src.editable {
+  background: rgba(10, 132, 255, .24);
+  color: var(--p);
+  border-radius: 4px;
+  padding: 3px 6px;
+  transition: background .2s, color .2s;
+}
+.mp-src.replaced {
+  background: rgba(48, 209, 88, .18);
+  color: var(--p);
+  border-radius: 4px;
+  padding: 3px 6px;
+}
+.mp-applied {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9.5px;
+  color: var(--green);
+  background: rgba(48, 209, 88, .12);
+  border: .5px solid rgba(48, 209, 88, .35);
+  border-radius: 5px;
+  padding: 3px 7px;
+}
+.mp-applied .sp { flex: 1; }
+.mp .undo-btn {
+  border: 0;
+  font: inherit;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: var(--p);
+  background: rgba(255, 255, 255, .14);
+  border-radius: 4px;
+  padding: 2px 6px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.mp .undo-btn:hover { background: rgba(255, 255, 255, .24); }
+.mp-examples { display: grid; gap: 6px; padding: 2px 0; }
+.ex-row { display: grid; gap: 2px; }
+.ex-en { font-size: 11px; color: var(--p); line-height: 1.4; }
+.ex-btn {
+  border: 0;
+  background: transparent;
+  padding: 1px 0 1px 10px;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 3px;
+}
+.ex-btn .ex-hint { font-size: 9.5px; font-style: italic; color: var(--t); }
+.ex-btn .ex-th { font-size: 11px; color: var(--s); display: none; line-height: 1.45; }
+.ex-btn[aria-expanded="true"] .ex-hint { display: none; }
+.ex-btn[aria-expanded="true"] .ex-th { display: inline; }
+.ex-btn:hover .ex-hint { color: var(--s); }
+button.sw { border: 0; padding: 0; cursor: pointer; transition: background .18s; }
+button.sw i { transition: left .18s; }
+.set-sec.sub { margin-top: 14px !important; }
 </style>
 </head>
 <body>
@@ -1243,13 +1352,17 @@ footer .social:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 v
         <p class="eyebrow">⌘T · Translate · <span lang="th">แปล</span></p>
         <h2>Two answers, <span class="hl">side by side</span>.</h2>
         <p class="lede">Apple's Translation framework answers on your Mac. With the local model on, Buddy 1.0, Gemma 4 E2B fine-tuned for Thai finance, translates the same English beside it, and usually first: 0.43 s against Apple's 1.8 s for ten words.</p>
-        <p>Each answer is a card, and the words the two disagree on are underlined, so you see where the meaning is in doubt. Settings → <i>Translate with</i> picks Apple + Buddy, Apple only, or Buddy only. Thai → English is always Apple.</p>
+        <p>Each answer is a card, and the words the two disagree on are underlined, so you see where the meaning is in doubt. Beneath each card sit <b>Copy</b> and <b>Replace selection</b> — one click pastes it straight back over what you selected, with native <b>⌘Z</b> Undo in your original app. Settings → <i>Translate with</i> picks Apple + Buddy, Apple only, or Buddy only. Thai → English is always Apple.</p>
         <p class="note">Sentences and answers come from the app's 76-row Thai test corpus, as each engine answered them, and the timings are the measured ones for a sentence that long. Neither is always right, which is why you see both.</p>
       </div>
 
       <figure class="rise app-fig" data-tabs>
-        <div class="tabs" role="tablist" aria-label="Example sentences"><button type="button" role="tab" aria-selected="true" data-tab="0">Balance sheet</button><button type="button" role="tab" aria-selected="false" data-tab="1">Credit spreads</button><button type="button" role="tab" aria-selected="false" data-tab="2">Net sellers</button></div>
-        <div class="desk"><div class="mp" data-pane="0"><div class="mp-head"><span>EN</span><svg class="ic " aria-hidden="true"><use href="#i-arrow-r"/></svg><span>TH</span><i class="sp"></i><svg class="ic x" aria-hidden="true"><use href="#i-xcircle"/></svg></div><div class="mp-seg"><span class="on">Translate</span><span>Check</span></div><p class="mp-src">The Fed will keep shrinking its balance sheet.</p><div class="mp-cards"><div class="mp-card gem"><div class="mp-card-h"><b><svg class="ic " aria-hidden="true"><use href="#i-sparkle"/></svg>Buddy</b><span class="t">0.4 s</span><i class="sp"></i><span class="btn mini purple"><svg class="ic " aria-hidden="true"><use href="#i-copy"/></svg>Copy</span></div><p lang="th">เฟดจะยังคงลดขนาด<span class="df">งบดุล</span>ของตนต่อไป</p></div><div class="mp-card"><div class="mp-card-h"><b>Apple</b><span class="t">1.8 s</span><i class="sp"></i><span class="btn mini"><svg class="ic " aria-hidden="true"><use href="#i-copy"/></svg>Copy</span></div><p lang="th">เฟดจะยังคงลดขนาด<span class="df">สมดุล</span>ของตนต่อไป</p></div><p class="mp-note">Underlined: where the two differ</p></div><div class="mp-disc" data-static><div class="mp-disc-h" role="button" tabindex="-1" aria-expanded="false"><svg class="ic cr" aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="ic cd" aria-hidden="true"><use href="#i-chev-d"/></svg><span>Words</span><span class="cnt">6</span><i class="sp"></i><span class="addall">Add all 6</span></div><div class="mp-disc-b"></div></div></div><div class="mp" data-pane="1" hidden><div class="mp-head"><span>EN</span><svg class="ic " aria-hidden="true"><use href="#i-arrow-r"/></svg><span>TH</span><i class="sp"></i><svg class="ic x" aria-hidden="true"><use href="#i-xcircle"/></svg></div><div class="mp-seg"><span class="on">Translate</span><span>Check</span></div><p class="mp-src">Credit spreads widened to their highest level since March.</p><div class="mp-cards"><div class="mp-card gem"><div class="mp-card-h"><b><svg class="ic " aria-hidden="true"><use href="#i-sparkle"/></svg>Buddy</b><span class="t">0.4 s</span><i class="sp"></i><span class="btn mini purple"><svg class="ic " aria-hidden="true"><use href="#i-copy"/></svg>Copy</span></div><p lang="th"><span class="df">ส่วนต่างอัตราผลตอบแทนของตราสารหนี้</span>กว้างขึ้น<span class="df">สู่</span>ระดับสูงสุดนับตั้งแต่เดือนมีนาคม</p></div><div class="mp-card"><div class="mp-card-h"><b>Apple</b><span class="t">1.8 s</span><i class="sp"></i><span class="btn mini"><svg class="ic " aria-hidden="true"><use href="#i-copy"/></svg>Copy</span></div><p lang="th"><span class="df">ช่องว่างเครดิต</span>กว้างขึ้น<span class="df">ถึง</span>ระดับสูงสุดนับตั้งแต่เดือนมีนาคม</p></div><p class="mp-note">Underlined: where the two differ</p></div><div class="mp-disc" data-static><div class="mp-disc-h" role="button" tabindex="-1" aria-expanded="false"><svg class="ic cr" aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="ic cd" aria-hidden="true"><use href="#i-chev-d"/></svg><span>Words</span><span class="cnt">6</span><i class="sp"></i><span class="addall">Add all 6</span></div><div class="mp-disc-b"></div></div></div><div class="mp" data-pane="2" hidden><div class="mp-head"><span>EN</span><svg class="ic " aria-hidden="true"><use href="#i-arrow-r"/></svg><span>TH</span><i class="sp"></i><svg class="ic x" aria-hidden="true"><use href="#i-xcircle"/></svg></div><div class="mp-seg"><span class="on">Translate</span><span>Check</span></div><p class="mp-src">Foreign investors were net sellers of Thai stocks for a fifth week.</p><div class="mp-cards"><div class="mp-card gem"><div class="mp-card-h"><b><svg class="ic " aria-hidden="true"><use href="#i-sparkle"/></svg>Buddy</b><span class="t">0.4 s</span><i class="sp"></i><span class="btn mini purple"><svg class="ic " aria-hidden="true"><use href="#i-copy"/></svg>Copy</span></div><p lang="th">นักลงทุนต่างชาติขาย<span class="df">สุทธิ</span>หุ้นไทยเป็นสัปดาห์ที่ <span class="df">5 ติดต่อกัน</span></p></div><div class="mp-card"><div class="mp-card-h"><b>Apple</b><span class="t">1.8 s</span><i class="sp"></i><span class="btn mini"><svg class="ic " aria-hidden="true"><use href="#i-copy"/></svg>Copy</span></div><p lang="th">นักลงทุนต่างชาติ<span class="df">เป็นผู้</span>ขายหุ้นไทยเป็น<span class="df">รายได้สุทธิเป็น</span>สัปดาห์ที่<span class="df">ห้า</span></p></div><p class="mp-note">Underlined: where the two differ</p></div><div class="mp-disc" data-static><div class="mp-disc-h" role="button" tabindex="-1" aria-expanded="false"><svg class="ic cr" aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="ic cd" aria-hidden="true"><use href="#i-chev-d"/></svg><span>Words</span><span class="cnt">8</span><i class="sp"></i><span class="addall">Add all 8</span></div><div class="mp-disc-b"></div></div></div></div>
+        <div class="tabs" role="tablist" aria-label="Example sentences"><button type="button" role="tab" id="tr-tab-0" aria-selected="true" data-tab="0">Balance sheet</button><button type="button" role="tab" id="tr-tab-1" aria-selected="false" tabindex="-1" data-tab="1">Credit spreads</button><button type="button" role="tab" id="tr-tab-2" aria-selected="false" tabindex="-1" data-tab="2">Net sellers</button></div>
+        <div class="desk">
+          <div class="mp" data-pane="0" role="tabpanel" aria-labelledby="tr-tab-0"><div class="mp-head"><span>EN</span><svg class="ic " aria-hidden="true"><use href="#i-arrow-r"/></svg><span>TH</span><i class="sp"></i><svg class="ic x" aria-hidden="true"><use href="#i-xcircle"/></svg></div><div class="mp-seg"><span class="on">Translate</span><span>Check</span></div><p class="mp-src editable" data-orig="The Fed will keep shrinking its balance sheet.">The Fed will keep shrinking its balance sheet.</p><div class="mp-applied" role="status" aria-live="polite" hidden><span class="ap-msg">Replaced selection · ⌘Z in your app to undo</span><i class="sp"></i><button type="button" class="undo-btn">Undo ⌘Z</button></div><div class="mp-cards"><div class="mp-card gem"><div class="mp-card-h"><b><svg class="ic " aria-hidden="true"><use href="#i-sparkle"/></svg>Buddy</b><span class="t">0.4 s</span></div><p lang="th">เฟดจะยังคงลดขนาด<span class="df">งบดุล</span>ของตนต่อไป</p><div class="mp-actions"><button type="button" class="btn mini purple" data-copy="เฟดจะยังคงลดขนาดงบดุลของตนต่อไป"><svg class="ic " aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button><i class="sp"></i><button type="button" class="btn prominent sm-act" data-replace="เฟดจะยังคงลดขนาดงบดุลของตนต่อไป" data-lang="th" data-who="Buddy">Replace selection</button></div></div><div class="mp-card"><div class="mp-card-h"><b>Apple</b><span class="t">1.8 s</span></div><p lang="th">เฟดจะยังคงลดขนาด<span class="df">สมดุล</span>ของตนต่อไป</p><div class="mp-actions"><button type="button" class="btn mini" data-copy="เฟดจะยังคงลดขนาดสมดุลของตนต่อไป"><svg class="ic " aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button><i class="sp"></i><button type="button" class="btn prominent sm-act" data-replace="เฟดจะยังคงลดขนาดสมดุลของตนต่อไป" data-lang="th" data-who="Apple">Replace selection</button></div></div><p class="mp-note">Underlined: where the two differ · Try Replace selection</p></div><div class="mp-disc" data-static><div class="mp-disc-h"><svg class="ic cr" aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="ic cd" aria-hidden="true"><use href="#i-chev-d"/></svg><span>Words</span><span class="cnt">6</span><i class="sp"></i><span class="addall">Add all 6</span></div><div class="mp-disc-b"></div></div></div>
+          <div class="mp" data-pane="1" role="tabpanel" aria-labelledby="tr-tab-1" hidden="until-found"><div class="mp-head"><span>EN</span><svg class="ic " aria-hidden="true"><use href="#i-arrow-r"/></svg><span>TH</span><i class="sp"></i><svg class="ic x" aria-hidden="true"><use href="#i-xcircle"/></svg></div><div class="mp-seg"><span class="on">Translate</span><span>Check</span></div><p class="mp-src editable" data-orig="Credit spreads widened to their highest level since March.">Credit spreads widened to their highest level since March.</p><div class="mp-applied" role="status" aria-live="polite" hidden><span class="ap-msg">Replaced selection · ⌘Z in your app to undo</span><i class="sp"></i><button type="button" class="undo-btn">Undo ⌘Z</button></div><div class="mp-cards"><div class="mp-card gem"><div class="mp-card-h"><b><svg class="ic " aria-hidden="true"><use href="#i-sparkle"/></svg>Buddy</b><span class="t">0.4 s</span></div><p lang="th"><span class="df">ส่วนต่างอัตราผลตอบแทนของตราสารหนี้</span>กว้างขึ้น<span class="df">สู่</span>ระดับสูงสุดนับตั้งแต่เดือนมีนาคม</p><div class="mp-actions"><button type="button" class="btn mini purple" data-copy="ส่วนต่างอัตราผลตอบแทนของตราสารหนี้กว้างขึ้นสู่ระดับสูงสุดนับตั้งแต่เดือนมีนาคม"><svg class="ic " aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button><i class="sp"></i><button type="button" class="btn prominent sm-act" data-replace="ส่วนต่างอัตราผลตอบแทนของตราสารหนี้กว้างขึ้นสู่ระดับสูงสุดนับตั้งแต่เดือนมีนาคม" data-lang="th" data-who="Buddy">Replace selection</button></div></div><div class="mp-card"><div class="mp-card-h"><b>Apple</b><span class="t">1.8 s</span></div><p lang="th"><span class="df">ช่องว่างเครดิต</span>กว้างขึ้น<span class="df">ถึง</span>ระดับสูงสุดนับตั้งแต่เดือนมีนาคม</p><div class="mp-actions"><button type="button" class="btn mini" data-copy="ช่องว่างเครดิตกว้างขึ้นถึงระดับสูงสุดนับตั้งแต่เดือนมีนาคม"><svg class="ic " aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button><i class="sp"></i><button type="button" class="btn prominent sm-act" data-replace="ช่องว่างเครดิตกว้างขึ้นถึงระดับสูงสุดนับตั้งแต่เดือนมีนาคม" data-lang="th" data-who="Apple">Replace selection</button></div></div><p class="mp-note">Underlined: where the two differ · Try Replace selection</p></div><div class="mp-disc" data-static><div class="mp-disc-h"><svg class="ic cr" aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="ic cd" aria-hidden="true"><use href="#i-chev-d"/></svg><span>Words</span><span class="cnt">6</span><i class="sp"></i><span class="addall">Add all 6</span></div><div class="mp-disc-b"></div></div></div>
+          <div class="mp" data-pane="2" role="tabpanel" aria-labelledby="tr-tab-2" hidden="until-found"><div class="mp-head"><span>EN</span><svg class="ic " aria-hidden="true"><use href="#i-arrow-r"/></svg><span>TH</span><i class="sp"></i><svg class="ic x" aria-hidden="true"><use href="#i-xcircle"/></svg></div><div class="mp-seg"><span class="on">Translate</span><span>Check</span></div><p class="mp-src editable" data-orig="Foreign investors were net sellers of Thai stocks for a fifth week.">Foreign investors were net sellers of Thai stocks for a fifth week.</p><div class="mp-applied" role="status" aria-live="polite" hidden><span class="ap-msg">Replaced selection · ⌘Z in your app to undo</span><i class="sp"></i><button type="button" class="undo-btn">Undo ⌘Z</button></div><div class="mp-cards"><div class="mp-card gem"><div class="mp-card-h"><b><svg class="ic " aria-hidden="true"><use href="#i-sparkle"/></svg>Buddy</b><span class="t">0.4 s</span></div><p lang="th">นักลงทุนต่างชาติขาย<span class="df">สุทธิ</span>หุ้นไทยเป็นสัปดาห์ที่ <span class="df">5 ติดต่อกัน</span></p><div class="mp-actions"><button type="button" class="btn mini purple" data-copy="นักลงทุนต่างชาติขายสุทธิหุ้นไทยเป็นสัปดาห์ที่ 5 ติดต่อกัน"><svg class="ic " aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button><i class="sp"></i><button type="button" class="btn prominent sm-act" data-replace="นักลงทุนต่างชาติขายสุทธิหุ้นไทยเป็นสัปดาห์ที่ 5 ติดต่อกัน" data-lang="th" data-who="Buddy">Replace selection</button></div></div><div class="mp-card"><div class="mp-card-h"><b>Apple</b><span class="t">1.8 s</span></div><p lang="th">นักลงทุนต่างชาติ<span class="df">เป็นผู้</span>ขายหุ้นไทยเป็น<span class="df">รายได้สุทธิเป็น</span>สัปดาห์ที่<span class="df">ห้า</span></p><div class="mp-actions"><button type="button" class="btn mini" data-copy="นักลงทุนต่างชาติเป็นผู้ขายหุ้นไทยเป็นรายได้สุทธิเป็นสัปดาห์ที่ห้า"><svg class="ic " aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button><i class="sp"></i><button type="button" class="btn prominent sm-act" data-replace="นักลงทุนต่างชาติเป็นผู้ขายหุ้นไทยเป็นรายได้สุทธิเป็นสัปดาห์ที่ห้า" data-lang="th" data-who="Apple">Replace selection</button></div></div><p class="mp-note">Underlined: where the two differ · Try Replace selection</p></div><div class="mp-disc" data-static><div class="mp-disc-h"><svg class="ic cr" aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="ic cd" aria-hidden="true"><use href="#i-chev-d"/></svg><span>Words</span><span class="cnt">8</span><i class="sp"></i><span class="addall">Add all 8</span></div><div class="mp-disc-b"></div></div></div>
+        </div>
         <figcaption><span data-pane="0">A balance sheet is งบดุล. Apple read “balance” in its everyday sense, สมดุล: equilibrium.</span><span data-pane="1" hidden>A credit spread is a ส่วนต่าง: Buddy says ส่วนต่างอัตราผลตอบแทน, the gap between yields. Apple's ช่องว่าง is a gap of any kind.</span><span data-pane="2" hidden>“Net sellers” became รายได้สุทธิ, net income, in Apple's answer. Buddy kept the meaning: ขายสุทธิ, they sold, net, for a fifth week running.</span></figcaption>
       </figure>
     </div>
@@ -1274,14 +1387,19 @@ footer .social:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 v
       <div class="copy rise">
         <p class="eyebrow">⌘G · Check · <span lang="th">ตรวจ</span></p>
         <h2>Proofread your own English, <span class="hl">gently</span>.</h2>
-        <p class="lede">Select a sentence you wrote, anywhere, and press ⌘G. Languagly lists each mistake, then the corrected sentence, then the same sentence in five tenses as a reference.</p>
-        <p>When your English is already right, it says so and changes nothing. Getting that right took measuring: an early prompt invented a mistake in every correct sentence it saw.</p>
+        <p class="lede">Select a sentence you wrote, anywhere, and press ⌘G. Languagly puts the corrected sentence right up top with <b>Apply correction ↵</b> to paste it straight back with native <b>⌘Z</b> Undo, followed by each mistake, its rule, and five tenses as a reference.</p>
+        <p>When your English is already right, it says so and changes nothing. Getting that right took measuring: an early prompt invented a mistake in every correct sentence it saw. Auto-apply is available in Settings → <i>Replacement</i> (off by default).</p>
         <p class="note">The sentences, fixes and other ways to say it are Buddy 1.0's answers from the 200-sentence test corpus. The labels, rules, verb forms and tenses are what the app shows for them.</p>
       </div>
 
       <figure class="rise app-fig" data-tabs>
-        <div class="tabs" role="tablist" aria-label="Example checks"><button type="button" role="tab" aria-selected="true" data-tab="0">Singular / plural</button><button type="button" role="tab" aria-selected="false" data-tab="1">Verb form</button><button type="button" role="tab" aria-selected="false" data-tab="2">Spelling</button><button type="button" role="tab" aria-selected="false" data-tab="3">Already right</button></div>
-        <div class="desk"><div class="mp" data-pane="0"><div class="mp-head"><span>EN</span><svg class="ic " aria-hidden="true"><use href="#i-arrow-r"/></svg><span>TH</span><i class="sp"></i><svg class="ic x" aria-hidden="true"><use href="#i-xcircle"/></svg></div><div class="mp-seg"><span>Translate</span><span class="on">Check</span></div><p class="mp-src three">She <span class="bad">work</span> at the bank.</p><div class="mp-check"><div class="mp-issue"><i class="bar red"></i><div><span class="kind">SINGULAR / PLURAL</span><p class="fix"><s>work</s><svg class="ic ar" aria-hidden="true"><use href="#i-arrow-r"/></svg><b>works</b></p><p class="whyline">Singular and plural disagree here.</p><div class="why-d open"><span class="why-t" role="button" tabindex="0" aria-expanded="true"><span class="c">Why this is wrong</span><span class="o">Why</span><svg class="ic cr" aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="ic cd" aria-hidden="true"><use href="#i-chev-d"/></svg></span><p class="rule">“The fund holds” but “the funds hold”. The -s moves to the verb when the subject is singular — the opposite of what it does on a noun.</p></div></div></div><div class="mp-fixed"><i class="bar green"></i><div><span class="lab"><svg class="ic " aria-hidden="true"><use href="#i-check"/></svg>Corrected</span><p>She works at the bank.</p><span class="btn prominent"><svg class="ic " aria-hidden="true"><use href="#i-copy"/></svg>Copy</span></div></div><div class="mp-disc open"><div class="mp-disc-h" role="button" tabindex="0" aria-expanded="true"><svg class="ic cr" aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="ic cd" aria-hidden="true"><use href="#i-chev-d"/></svg><svg class="ic " aria-hidden="true"><use href="#i-clock"/></svg><span>Tenses</span><i class="sp"></i><span class="acc">present simple</span></div><div class="mp-disc-b"><div class="mp-tenses"><div class="tn used"><span>present</span><p>She works at the bank.</p></div><div class="tn"><span>past</span><p>She worked at the bank.</p></div><div class="tn"><span>perfect</span><p>She has worked at the bank.</p></div><div class="tn"><span>continuous</span><p>She is working at the bank.</p></div><div class="tn"><span>future</span><p>She will work at the bank.</p></div></div></div></div></div></div><div class="mp" data-pane="1" hidden><div class="mp-head"><span>EN</span><svg class="ic " aria-hidden="true"><use href="#i-arrow-r"/></svg><span>TH</span><i class="sp"></i><svg class="ic x" aria-hidden="true"><use href="#i-xcircle"/></svg></div><div class="mp-seg"><span>Translate</span><span class="on">Check</span></div><p class="mp-src three">We plan to <span class="bad">reducing</span> exposure.</p><div class="mp-check"><div class="mp-issue"><i class="bar red"></i><div><span class="kind">VERB FORM</span><p class="fix"><s>reducing</s><svg class="ic ar" aria-hidden="true"><use href="#i-arrow-r"/></svg><b>reduce</b></p><p class="whyline">The verb needs a different form.</p></div></div><div class="mp-lesson"><i class="bar tint"></i><div><span class="lab"><svg class="ic " aria-hidden="true"><use href="#i-swap"/></svg>reduce · reduced · reduced</span><div class="mp-verbs"><div class="vf"><div class="vf-h"><b>V1</b><span>base</span><span class="need">needed here</span></div><p>reduce</p><span class="note">After to, and after do / does / did.</span></div><div class="vf"><div class="vf-h"><b>V2</b><span>past simple</span></div><p>reduced</p><span class="note">Stands alone as the past.</span></div><div class="vf"><div class="vf-h"><b>V3</b><span>past participle</span></div><p>reduced</p><span class="note">After have / has / had.</span></div><div class="vf"><div class="vf-h"><b>V-ing</b><span>continuous</span><span class="used">you used this</span></div><p>reducing</p><span class="note">After am / is / are / was / were.</span></div><span class="foot">V2 and V3 are the same word here.</span></div></div></div><div class="mp-fixed"><i class="bar green"></i><div><span class="lab"><svg class="ic " aria-hidden="true"><use href="#i-check"/></svg>Corrected</span><p>We plan to reduce exposure.</p><span class="btn prominent"><svg class="ic " aria-hidden="true"><use href="#i-copy"/></svg>Copy</span></div></div><div class="mp-disc"><div class="mp-disc-h" role="button" tabindex="0" aria-expanded="false"><svg class="ic cr" aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="ic cd" aria-hidden="true"><use href="#i-chev-d"/></svg><svg class="ic " aria-hidden="true"><use href="#i-clock"/></svg><span>Tenses</span><i class="sp"></i><span class="acc">present simple</span></div><div class="mp-disc-b"><div class="mp-tenses"><div class="tn used"><span>present</span><p>We plan to reduce exposure.</p></div><div class="tn"><span>past</span><p>We planned to reduce exposure.</p></div><div class="tn"><span>perfect</span><p>We have planned to reduce exposure.</p></div><div class="tn"><span>continuous</span><p>We are planning to reduce exposure.</p></div><div class="tn"><span>future</span><p>We will plan to reduce exposure.</p></div></div></div></div><div class="mp-alts"><span class="lab"><svg class="ic " aria-hidden="true"><use href="#i-text-append"/></svg>Other ways to say it</span><span class="sub">Optional — none of these is a correction.</span><div class="alt"><p>We plan to reduce our exposure.</p><svg class="ic cp" aria-hidden="true"><use href="#i-copy"/></svg></div></div></div></div><div class="mp" data-pane="2" hidden><div class="mp-head"><span>EN</span><svg class="ic " aria-hidden="true"><use href="#i-arrow-r"/></svg><span>TH</span><i class="sp"></i><svg class="ic x" aria-hidden="true"><use href="#i-xcircle"/></svg></div><div class="mp-seg"><span>Translate</span><span class="on">Check</span></div><p class="mp-src three">The <span class="bad">goverment</span> issues bonds.</p><div class="mp-check"><div class="mp-issue"><i class="bar red"></i><div><span class="kind">SPELLING</span><p class="fix"><s>goverment</s><svg class="ic ar" aria-hidden="true"><use href="#i-arrow-r"/></svg><b>government</b></p><p class="whyline">A spelling near-miss of the same word.</p></div></div><div class="mp-fixed"><i class="bar green"></i><div><span class="lab"><svg class="ic " aria-hidden="true"><use href="#i-check"/></svg>Corrected</span><p>The government issues bonds.</p><span class="btn prominent"><svg class="ic " aria-hidden="true"><use href="#i-copy"/></svg>Copy</span></div></div></div></div><div class="mp" data-pane="3" hidden><div class="mp-head"><span>EN</span><svg class="ic " aria-hidden="true"><use href="#i-arrow-r"/></svg><span>TH</span><i class="sp"></i><svg class="ic x" aria-hidden="true"><use href="#i-xcircle"/></svg></div><div class="mp-seg"><span>Translate</span><span class="on">Check</span></div><p class="mp-src three">Yields rose sharply after the auction.</p><div class="mp-check"><p class="mp-clean"><svg class="ic " aria-hidden="true"><use href="#i-check-circle"/></svg>Looks good — no issues found.</p></div></div></div>
+        <div class="tabs" role="tablist" aria-label="Example checks"><button type="button" role="tab" id="ck-tab-0" aria-selected="true" data-tab="0">Singular / plural</button><button type="button" role="tab" id="ck-tab-1" aria-selected="false" tabindex="-1" data-tab="1">Verb form</button><button type="button" role="tab" id="ck-tab-2" aria-selected="false" tabindex="-1" data-tab="2">Spelling</button><button type="button" role="tab" id="ck-tab-3" aria-selected="false" tabindex="-1" data-tab="3">Already right</button></div>
+        <div class="desk">
+          <div class="mp" data-pane="0" role="tabpanel" aria-labelledby="ck-tab-0"><div class="mp-head"><span>EN</span><svg class="ic " aria-hidden="true"><use href="#i-arrow-r"/></svg><span>TH</span><i class="sp"></i><svg class="ic x" aria-hidden="true"><use href="#i-xcircle"/></svg></div><div class="mp-seg"><span>Translate</span><span class="on">Check</span></div><p class="mp-src three editable" data-orig-html="She &lt;span class=&quot;bad&quot;&gt;work&lt;/span&gt; at the bank.">She <span class="bad">work</span> at the bank.</p><div class="mp-applied" role="status" aria-live="polite" hidden><span class="ap-msg">Applied · ⌘Z in your app to undo</span><i class="sp"></i><button type="button" class="undo-btn">Undo ⌘Z</button></div><div class="mp-check"><div class="mp-fixed"><i class="bar green"></i><div><span class="lab"><svg class="ic " aria-hidden="true"><use href="#i-check"/></svg>Corrected</span><p>She works at the bank.</p><div class="mp-actions"><button type="button" class="btn mini" data-copy="She works at the bank."><svg class="ic " aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button><button type="button" class="btn prominent sm-act" data-replace="She works at the bank." data-who="Correction">Apply correction <span class="ret" aria-hidden="true">↵</span></button></div></div></div><div class="mp-issue"><i class="bar red"></i><div><span class="kind">SINGULAR / PLURAL</span><p class="fix"><s>work</s><svg class="ic ar" aria-hidden="true"><use href="#i-arrow-r"/></svg><b>works</b></p><p class="whyline">Singular and plural disagree here.</p><div class="why-d open"><span class="why-t" role="button" tabindex="0" aria-expanded="true"><span class="c">Why this is wrong</span><span class="o">Why</span><svg class="ic cr" aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="ic cd" aria-hidden="true"><use href="#i-chev-d"/></svg></span><p class="rule">“The fund holds” but “the funds hold”. The -s moves to the verb when the subject is singular — the opposite of what it does on a noun.</p></div></div></div><div class="mp-disc open"><div class="mp-disc-h" role="button" tabindex="0" aria-expanded="true"><svg class="ic cr" aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="ic cd" aria-hidden="true"><use href="#i-chev-d"/></svg><svg class="ic " aria-hidden="true"><use href="#i-clock"/></svg><span>Tenses</span><i class="sp"></i><span class="acc">present simple</span></div><div class="mp-disc-b"><div class="mp-tenses"><div class="tn used"><span>present</span><p>She works at the bank.</p></div><div class="tn"><span>past</span><p>She worked at the bank.</p></div><div class="tn"><span>perfect</span><p>She has worked at the bank.</p></div><div class="tn"><span>continuous</span><p>She is working at the bank.</p></div><div class="tn"><span>future</span><p>She will work at the bank.</p></div></div></div></div></div></div>
+          <div class="mp" data-pane="1" role="tabpanel" aria-labelledby="ck-tab-1" hidden="until-found"><div class="mp-head"><span>EN</span><svg class="ic " aria-hidden="true"><use href="#i-arrow-r"/></svg><span>TH</span><i class="sp"></i><svg class="ic x" aria-hidden="true"><use href="#i-xcircle"/></svg></div><div class="mp-seg"><span>Translate</span><span class="on">Check</span></div><p class="mp-src three editable" data-orig-html="We plan to &lt;span class=&quot;bad&quot;&gt;reducing&lt;/span&gt; exposure.">We plan to <span class="bad">reducing</span> exposure.</p><div class="mp-applied" role="status" aria-live="polite" hidden><span class="ap-msg">Applied · ⌘Z in your app to undo</span><i class="sp"></i><button type="button" class="undo-btn">Undo ⌘Z</button></div><div class="mp-check"><div class="mp-fixed"><i class="bar green"></i><div><span class="lab"><svg class="ic " aria-hidden="true"><use href="#i-check"/></svg>Corrected</span><p>We plan to reduce exposure.</p><div class="mp-actions"><button type="button" class="btn mini" data-copy="We plan to reduce exposure."><svg class="ic " aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button><button type="button" class="btn prominent sm-act" data-replace="We plan to reduce exposure." data-who="Correction">Apply correction <span class="ret" aria-hidden="true">↵</span></button></div></div></div><div class="mp-issue"><i class="bar red"></i><div><span class="kind">VERB FORM</span><p class="fix"><s>reducing</s><svg class="ic ar" aria-hidden="true"><use href="#i-arrow-r"/></svg><b>reduce</b></p><p class="whyline">The verb needs a different form.</p></div></div><div class="mp-lesson"><i class="bar tint"></i><div><span class="lab"><svg class="ic " aria-hidden="true"><use href="#i-swap"/></svg>reduce · reduced · reduced</span><div class="mp-verbs"><div class="vf"><div class="vf-h"><b>V1</b><span>base</span><span class="need">needed here</span></div><p>reduce</p><span class="note">After to, and after do / does / did.</span></div><div class="vf"><div class="vf-h"><b>V2</b><span>past simple</span></div><p>reduced</p><span class="note">Stands alone as the past.</span></div><div class="vf"><div class="vf-h"><b>V3</b><span>past participle</span></div><p>reduced</p><span class="note">After have / has / had.</span></div><div class="vf"><div class="vf-h"><b>V-ing</b><span>continuous</span><span class="used">you used this</span></div><p>reducing</p><span class="note">After am / is / are / was / were.</span></div><span class="foot">V2 and V3 are the same word here.</span></div></div></div><div class="mp-disc"><div class="mp-disc-h" role="button" tabindex="0" aria-expanded="false"><svg class="ic cr" aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="ic cd" aria-hidden="true"><use href="#i-chev-d"/></svg><svg class="ic " aria-hidden="true"><use href="#i-clock"/></svg><span>Tenses</span><i class="sp"></i><span class="acc">present simple</span></div><div class="mp-disc-b"><div class="mp-tenses"><div class="tn used"><span>present</span><p>We plan to reduce exposure.</p></div><div class="tn"><span>past</span><p>We planned to reduce exposure.</p></div><div class="tn"><span>perfect</span><p>We have planned to reduce exposure.</p></div><div class="tn"><span>continuous</span><p>We are planning to reduce exposure.</p></div><div class="tn"><span>future</span><p>We will plan to reduce exposure.</p></div></div></div></div><div class="mp-alts"><span class="lab"><svg class="ic " aria-hidden="true"><use href="#i-text-append"/></svg>Other ways to say it</span><span class="sub">Optional — none of these is a correction.</span><div class="alt"><p>We plan to reduce our exposure.</p><svg class="ic cp" aria-hidden="true"><use href="#i-copy"/></svg></div></div></div></div>
+          <div class="mp" data-pane="2" role="tabpanel" aria-labelledby="ck-tab-2" hidden="until-found"><div class="mp-head"><span>EN</span><svg class="ic " aria-hidden="true"><use href="#i-arrow-r"/></svg><span>TH</span><i class="sp"></i><svg class="ic x" aria-hidden="true"><use href="#i-xcircle"/></svg></div><div class="mp-seg"><span>Translate</span><span class="on">Check</span></div><p class="mp-src three editable" data-orig-html="The &lt;span class=&quot;bad&quot;&gt;goverment&lt;/span&gt; issues bonds.">The <span class="bad">goverment</span> issues bonds.</p><div class="mp-applied" role="status" aria-live="polite" hidden><span class="ap-msg">Applied · ⌘Z in your app to undo</span><i class="sp"></i><button type="button" class="undo-btn">Undo ⌘Z</button></div><div class="mp-check"><div class="mp-fixed"><i class="bar green"></i><div><span class="lab"><svg class="ic " aria-hidden="true"><use href="#i-check"/></svg>Corrected</span><p>The government issues bonds.</p><div class="mp-actions"><button type="button" class="btn mini" data-copy="The government issues bonds."><svg class="ic " aria-hidden="true"><use href="#i-copy"/></svg><span>Copy</span></button><button type="button" class="btn prominent sm-act" data-replace="The government issues bonds." data-who="Correction">Apply correction <span class="ret" aria-hidden="true">↵</span></button></div></div></div><div class="mp-issue"><i class="bar red"></i><div><span class="kind">SPELLING</span><p class="fix"><s>goverment</s><svg class="ic ar" aria-hidden="true"><use href="#i-arrow-r"/></svg><b>government</b></p><p class="whyline">A spelling near-miss of the same word.</p></div></div></div></div>
+          <div class="mp" data-pane="3" role="tabpanel" aria-labelledby="ck-tab-3" hidden="until-found"><div class="mp-head"><span>EN</span><svg class="ic " aria-hidden="true"><use href="#i-arrow-r"/></svg><span>TH</span><i class="sp"></i><svg class="ic x" aria-hidden="true"><use href="#i-xcircle"/></svg></div><div class="mp-seg"><span>Translate</span><span class="on">Check</span></div><p class="mp-src three">Yields rose sharply after the auction.</p><div class="mp-check"><p class="mp-clean"><svg class="ic " aria-hidden="true"><use href="#i-check-circle"/></svg>Looks good — no issues found.</p></div></div>
+        </div>
       </figure>
     </div>
   </div>
@@ -1297,8 +1415,8 @@ footer .social:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 v
         <p>When the dictionary only lists a word under its root, Languagly says where the meaning came from, and the local model writes the word's own Thai meaning. Gemma 4 E2B, Buddy's base, was right on 18 of 20 real words, in about 0.3 s each; Buddy has not been measured on this yet.</p>
               </div>
       <figure class="rise app-fig">
-        <div class="desk"><div class="mp"><div class="mp-head"><span>EN</span><svg class="ic " aria-hidden="true"><use href="#i-arrow-r"/></svg><span>TH</span><i class="sp"></i><svg class="ic x" aria-hidden="true"><use href="#i-xcircle"/></svg></div><div class="mp-seg"><span class="on">Translate</span><span>Check</span></div><p class="mp-src">tightening</p><div class="mp-cards"><div class="mp-card gem"><div class="mp-card-h"><b><svg class="ic " aria-hidden="true"><use href="#i-sparkle"/></svg>Buddy</b><span class="t">0.1 s</span><i class="sp"></i><span class="btn mini purple"><svg class="ic " aria-hidden="true"><use href="#i-copy"/></svg>Copy</span></div><p lang="th"><span class="df">การคุมเข้ม</span></p></div><div class="mp-card"><div class="mp-card-h"><b>Apple</b><span class="t">0.5 s</span><i class="sp"></i><span class="btn mini"><svg class="ic " aria-hidden="true"><use href="#i-copy"/></svg>Copy</span></div><p lang="th"><span class="df">การบีบแน่น</span></p></div><p class="mp-note">Underlined: where the two differ</p></div><div class="mp-disc open"><div class="mp-disc-h" role="button" tabindex="0" aria-expanded="true"><svg class="ic cr" aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="ic cd" aria-hidden="true"><use href="#i-chev-d"/></svg><svg class="ic " aria-hidden="true"><use href="#i-book"/></svg><span>Dictionary</span><i class="sp"></i></div><div class="mp-disc-b"><div class="mp-dict"><div class="hw"><b>tighten</b><span>ไท' เทิน</span></div><div class="blk"><div class="pos"><b>vt., vi.</b><span>-ened, -ening</span></div><p lang="th">• ทำให้แน่นหนา</p><p lang="th">• ทำให้รัดกุม</p><p lang="th">• กลายเป็นแน่นหนา</p><p lang="th">• กลายเป็นรัดกุม</p><p lang="th">• เข้มงวด</p><p lang="th">• กวดขัน</p></div><div class="blk"><b class="t">PHRASES / DERIVATIVES</b><p>tightener</p></div><div class="blk"><b class="t">SYNONYMS</b><div class="chips green"><span>secure</span><span>make fast</span><span>screw up</span></div></div><div class="blk"><b class="t">ANTONYMS</b><div class="chips red"><span>loosen</span></div></div></div></div></div><div class="mp-disc" data-static><div class="mp-disc-h" role="button" tabindex="-1" aria-expanded="false"><svg class="ic cr" aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="ic cd" aria-hidden="true"><use href="#i-chev-d"/></svg><svg class="ic " aria-hidden="true"><use href="#i-sparkle"/></svg><span>Examples</span><i class="sp"></i></div><div class="mp-disc-b"></div></div><div class="mp-disc open"><div class="mp-disc-h" role="button" tabindex="0" aria-expanded="true"><svg class="ic cr" aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="ic cd" aria-hidden="true"><use href="#i-chev-d"/></svg><svg class="ic " aria-hidden="true"><use href="#i-swap"/></svg><span>Verb forms</span><i class="sp"></i><span class="acc">tighten · tightened · tightened</span></div><div class="mp-disc-b"><div class="mp-verbs"><div class="vf"><div class="vf-h"><b>V1</b><span>base</span></div><p>tighten</p><span class="note">After to, and after do / does / did.</span></div><div class="vf"><div class="vf-h"><b>V2</b><span>past simple</span></div><p>tightened</p><span class="note">Stands alone as the past.</span></div><div class="vf"><div class="vf-h"><b>V3</b><span>past participle</span></div><p>tightened</p><span class="note">After have / has / had.</span></div><div class="vf"><div class="vf-h"><b>V-ing</b><span>continuous</span></div><p>tightening</p><span class="note">After am / is / are / was / were.</span></div><span class="foot">V2 and V3 are the same word here.</span></div></div></div><div class="mp-disc open"><div class="mp-disc-h" role="button" tabindex="0" aria-expanded="true"><svg class="ic cr" aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="ic cd" aria-hidden="true"><use href="#i-chev-d"/></svg><span>Words</span><span class="cnt">1</span><i class="sp"></i><span class="addall">Add all 1</span></div><div class="mp-disc-b"><div class="mp-words"><div class="wr"><div class="wr-l"><b>tightening</b><span class="chip">verb</span><span class="sense" lang="th">ทำให้แน่นหนา</span><i class="sp"></i><svg class="ic save" aria-hidden="true"><use href="#i-plus-circle"/></svg></div></div></div></div></div></div></div>
-        <figcaption>“tightening”, as the app shows it: Buddy's and Apple's answers from the test corpus, and the entry, verb forms, synonyms and word list from the app's own lookups on this Mac. The one-word timings were measured on Gemma 4 E2B, Buddy's base.</figcaption>
+        <div class="desk"><div class="mp"><div class="mp-head"><span>EN</span><svg class="ic " aria-hidden="true"><use href="#i-arrow-r"/></svg><span>TH</span><i class="sp"></i><svg class="ic x" aria-hidden="true"><use href="#i-xcircle"/></svg></div><div class="mp-seg"><span class="on">Translate</span><span>Check</span></div><p class="mp-src">tightening</p><div class="mp-cards"><div class="mp-card gem"><div class="mp-card-h"><b><svg class="ic " aria-hidden="true"><use href="#i-sparkle"/></svg>Buddy</b><span class="t">0.1 s</span><i class="sp"></i><span class="btn mini purple"><svg class="ic " aria-hidden="true"><use href="#i-copy"/></svg>Copy</span></div><p lang="th"><span class="df">การคุมเข้ม</span></p></div><div class="mp-card"><div class="mp-card-h"><b>Apple</b><span class="t">0.5 s</span><i class="sp"></i><span class="btn mini"><svg class="ic " aria-hidden="true"><use href="#i-copy"/></svg>Copy</span></div><p lang="th"><span class="df">การบีบแน่น</span></p></div><p class="mp-note">Underlined: where the two differ</p></div><div class="mp-disc open"><div class="mp-disc-h" role="button" tabindex="0" aria-expanded="true"><svg class="ic cr" aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="ic cd" aria-hidden="true"><use href="#i-chev-d"/></svg><svg class="ic " aria-hidden="true"><use href="#i-book"/></svg><span>Dictionary</span><i class="sp"></i></div><div class="mp-disc-b"><div class="mp-dict"><div class="hw"><b>tighten</b><span>ไท' เทิน</span></div><div class="blk"><div class="pos"><b>vt., vi.</b><span>-ened, -ening</span></div><p lang="th">• ทำให้แน่นหนา</p><p lang="th">• ทำให้รัดกุม</p><p lang="th">• กลายเป็นแน่นหนา</p><p lang="th">• กลายเป็นรัดกุม</p><p lang="th">• เข้มงวด</p><p lang="th">• กวดขัน</p></div><div class="blk"><b class="t">PHRASES / DERIVATIVES</b><p>tightener</p></div><div class="blk"><b class="t">SYNONYMS</b><div class="chips green"><span>secure</span><span>make fast</span><span>screw up</span></div></div><div class="blk"><b class="t">ANTONYMS</b><div class="chips red"><span>loosen</span></div></div></div></div></div><div class="mp-disc open"><div class="mp-disc-h" role="button" tabindex="0" aria-expanded="true"><svg class="ic cr" aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="ic cd" aria-hidden="true"><use href="#i-chev-d"/></svg><svg class="ic " aria-hidden="true"><use href="#i-sparkle"/></svg><span>Examples</span><i class="sp"></i></div><div class="mp-disc-b"><div class="mp-examples"><div class="ex-row"><span class="ex-en">• The central bank signaled further tightening to curb inflation.</span><button type="button" class="ex-btn" aria-expanded="false"><span class="ex-hint">tap to show Thai</span><span class="ex-th" lang="th">ธนาคารกลางส่งสัญญาณคุมเข้มนโยบายการเงินเพิ่มเติมเพื่อสกัดเงินเฟ้อ</span></button></div><div class="ex-row"><span class="ex-en">• Credit tightening made it harder for small firms to refinance.</span><button type="button" class="ex-btn" aria-expanded="false"><span class="ex-hint">tap to show Thai</span><span class="ex-th" lang="th">ภาวะสินเชื่อที่ตึงตัวทำให้บริษัทขนาดเล็กขอรีไฟแนนซ์ได้ยากขึ้น</span></button></div><div class="ex-row"><span class="ex-en">• Investors braced for quantitative tightening next quarter.</span><button type="button" class="ex-btn" aria-expanded="false"><span class="ex-hint">tap to show Thai</span><span class="ex-th" lang="th">นักลงทุนเตรียมรับมือกับการดึงสภาพคล่องกลับในไตรมาสหน้า</span></button></div></div></div></div><div class="mp-disc open"><div class="mp-disc-h" role="button" tabindex="0" aria-expanded="true"><svg class="ic cr" aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="ic cd" aria-hidden="true"><use href="#i-chev-d"/></svg><svg class="ic " aria-hidden="true"><use href="#i-swap"/></svg><span>Verb forms</span><i class="sp"></i><span class="acc">tighten · tightened · tightened</span></div><div class="mp-disc-b"><div class="mp-verbs"><div class="vf"><div class="vf-h"><b>V1</b><span>base</span></div><p>tighten</p><span class="note">After to, and after do / does / did.</span></div><div class="vf"><div class="vf-h"><b>V2</b><span>past simple</span></div><p>tightened</p><span class="note">Stands alone as the past.</span></div><div class="vf"><div class="vf-h"><b>V3</b><span>past participle</span></div><p>tightened</p><span class="note">After have / has / had.</span></div><div class="vf"><div class="vf-h"><b>V-ing</b><span>continuous</span></div><p>tightening</p><span class="note">After am / is / are / was / were.</span></div><span class="foot">V2 and V3 are the same word here.</span></div></div></div><div class="mp-disc open"><div class="mp-disc-h" role="button" tabindex="0" aria-expanded="true"><svg class="ic cr" aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="ic cd" aria-hidden="true"><use href="#i-chev-d"/></svg><span>Words</span><span class="cnt">1</span><i class="sp"></i><span class="addall">Add all 1</span></div><div class="mp-disc-b"><div class="mp-words"><div class="wr"><div class="wr-l"><b>tightening</b><span class="chip">verb</span><span class="sense" lang="th">ทำให้แน่นหนา</span><i class="sp"></i><svg class="ic save" aria-hidden="true"><use href="#i-plus-circle"/></svg></div></div></div></div></div></div></div>
+        <figcaption>“tightening”, as the app shows it: Buddy's and Apple's answers from the test corpus, and the entry, verb forms, synonyms and word list from the app's own lookups on this Mac. The one-word timings were measured on Gemma 4 E2B, Buddy's base; the three usage examples above illustrate the tap-to-reveal UI.</figcaption>
       </figure>
     </div>
   </div>
@@ -1327,7 +1445,7 @@ footer .social:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 v
         </div>
         <div class="aw-sec">
           <div class="aw-h"><b>Reading and writing, by week</b><span>hover for numbers, click a week to see it</span></div>
-          <div class="aw-chart" data-chart><svg viewBox="0 0 800 186" role="img" aria-label="Translations and checks by week, 2 August to 18 October: 589 translations and 133 checks"><g class="grid"><line x1="6" x2="760" y1="160.0" y2="160.0"/><text x="768" y="164.0">0</text><line x1="6" x2="760" y1="122.5" y2="122.5"/><text x="768" y="126.5">50</text><line x1="6" x2="760" y1="85.0" y2="85.0"/><text x="768" y="89.0">100</text><line x1="6" x2="760" y1="47.5" y2="47.5"/><text x="768" y="51.5">150</text><line x1="6" x2="760" y1="10.0" y2="10.0"/><text x="768" y="14.0">200</text></g><g class="months"><line class="m" x1="275.3" x2="275.3" y1="10" y2="160"/><text x="280.3" y="178">Sep</text><line class="m" x1="544.6" x2="544.6" y1="10" y2="160"/><text x="549.6" y="178">Oct</text></g><g><rect class="bar tr" x="14.0" y="135.2" width="46.8" height="24.8"/><rect class="bar ch" x="14.0" y="121.0" width="46.8" height="14.2"/><rect class="bar tr" x="76.8" y="115.0" width="46.8" height="45.0"/><rect class="bar ch" x="76.8" y="104.5" width="46.8" height="10.5"/><rect class="bar tr" x="139.7" y="118.8" width="46.8" height="41.2"/><rect class="bar ch" x="139.7" y="103.0" width="46.8" height="15.8"/><rect class="bar tr" x="202.5" y="74.5" width="46.8" height="85.5"/><rect class="bar ch" x="202.5" y="45.2" width="46.8" height="29.3"/><rect class="bar tr" x="265.3" y="106.0" width="46.8" height="54.0"/><rect class="bar ch" x="265.3" y="95.5" width="46.8" height="10.5"/><rect class="bar tr" x="328.2" y="128.5" width="46.8" height="31.5"/><rect class="bar ch" x="328.2" y="124.0" width="46.8" height="4.5"/><rect class="bar tr" x="391.0" y="113.5" width="46.8" height="46.5"/><rect class="bar ch" x="391.0" y="103.0" width="46.8" height="10.5"/><rect class="bar tr" x="453.8" y="154.0" width="46.8" height="6.0"/><rect class="bar tr" x="516.7" y="109.0" width="46.8" height="51.0"/><rect class="bar ch" x="516.7" y="106.0" width="46.8" height="3.0"/><rect class="bar tr" x="579.5" y="134.5" width="46.8" height="25.5"/><rect class="bar tr" x="642.3" y="133.0" width="46.8" height="27.0"/><rect class="bar ch" x="642.3" y="132.2" width="46.8" height="0.8"/><rect class="bar tr" x="705.2" y="156.2" width="46.8" height="3.8"/><rect class="bar ch" x="705.2" y="155.5" width="46.8" height="0.8"/></g><line class="rule" x1="0" x2="0" y1="10" y2="160"/><g><rect class="hit" x="6.0" y="0" width="62.8" height="160" data-x="37.4" data-title="Week of 2 Aug" data-tip="33 translations · 19 checks · 2 clean"/><rect class="hit" x="68.8" y="0" width="62.8" height="160" data-x="100.3" data-title="Week of 9 Aug" data-tip="60 translations · 14 checks · 8 clean"/><rect class="hit" x="131.7" y="0" width="62.8" height="160" data-x="163.1" data-title="Week of 16 Aug" data-tip="55 translations · 21 checks · 7 clean"/><rect class="hit" x="194.5" y="0" width="62.8" height="160" data-x="225.9" data-title="Week of 23 Aug" data-tip="114 translations · 39 checks · 16 clean"/><rect class="hit" x="257.3" y="0" width="62.8" height="160" data-x="288.8" data-title="Week of 30 Aug" data-tip="72 translations · 14 checks · 8 clean"/><rect class="hit" x="320.2" y="0" width="62.8" height="160" data-x="351.6" data-title="Week of 6 Sep" data-tip="42 translations · 6 checks · 4 clean"/><rect class="hit" x="383.0" y="0" width="62.8" height="160" data-x="414.4" data-title="Week of 13 Sep" data-tip="62 translations · 14 checks · 7 clean"/><rect class="hit" x="445.8" y="0" width="62.8" height="160" data-x="477.3" data-title="Week of 20 Sep" data-tip="8 translations · 0 checks"/><rect class="hit" x="508.7" y="0" width="62.8" height="160" data-x="540.1" data-title="Week of 27 Sep" data-tip="68 translations · 4 checks · 1 clean"/><rect class="hit" x="571.5" y="0" width="62.8" height="160" data-x="602.9" data-title="Week of 4 Oct" data-tip="34 translations · 0 checks"/><rect class="hit" x="634.3" y="0" width="62.8" height="160" data-x="665.8" data-title="Week of 11 Oct" data-tip="36 translations · 1 checks · 0 clean"/><rect class="hit" x="697.2" y="0" width="62.8" height="160" data-x="728.6" data-title="Week of 18 Oct" data-tip="5 translations · 1 checks · 0 clean"/></g></svg><div class="aw-tip" role="status"></div></div>
+          <div class="aw-chart" data-chart><svg viewBox="0 0 800 186" role="img" aria-label="Translations and checks by week, 2 August to 18 October: 589 translations and 133 checks"><g class="grid"><line x1="6" x2="760" y1="160.0" y2="160.0"/><text x="768" y="164.0">0</text><line x1="6" x2="760" y1="122.5" y2="122.5"/><text x="768" y="126.5">50</text><line x1="6" x2="760" y1="85.0" y2="85.0"/><text x="768" y="89.0">100</text><line x1="6" x2="760" y1="47.5" y2="47.5"/><text x="768" y="51.5">150</text><line x1="6" x2="760" y1="10.0" y2="10.0"/><text x="768" y="14.0">200</text></g><g class="months"><line class="m" x1="275.3" x2="275.3" y1="10" y2="160"/><text x="280.3" y="178">Sep</text><line class="m" x1="544.6" x2="544.6" y1="10" y2="160"/><text x="549.6" y="178">Oct</text></g><g><rect class="bar tr" x="14.0" y="135.2" width="46.8" height="24.8"/><rect class="bar ch" x="14.0" y="121.0" width="46.8" height="14.2"/><rect class="bar tr" x="76.8" y="115.0" width="46.8" height="45.0"/><rect class="bar ch" x="76.8" y="104.5" width="46.8" height="10.5"/><rect class="bar tr" x="139.7" y="118.8" width="46.8" height="41.2"/><rect class="bar ch" x="139.7" y="103.0" width="46.8" height="15.8"/><rect class="bar tr" x="202.5" y="74.5" width="46.8" height="85.5"/><rect class="bar ch" x="202.5" y="45.2" width="46.8" height="29.3"/><rect class="bar tr" x="265.3" y="106.0" width="46.8" height="54.0"/><rect class="bar ch" x="265.3" y="95.5" width="46.8" height="10.5"/><rect class="bar tr" x="328.2" y="128.5" width="46.8" height="31.5"/><rect class="bar ch" x="328.2" y="124.0" width="46.8" height="4.5"/><rect class="bar tr" x="391.0" y="113.5" width="46.8" height="46.5"/><rect class="bar ch" x="391.0" y="103.0" width="46.8" height="10.5"/><rect class="bar tr" x="453.8" y="154.0" width="46.8" height="6.0"/><rect class="bar tr" x="516.7" y="109.0" width="46.8" height="51.0"/><rect class="bar ch" x="516.7" y="106.0" width="46.8" height="3.0"/><rect class="bar tr" x="579.5" y="134.5" width="46.8" height="25.5"/><rect class="bar tr" x="642.3" y="133.0" width="46.8" height="27.0"/><rect class="bar ch" x="642.3" y="132.2" width="46.8" height="0.8"/><rect class="bar tr" x="705.2" y="156.2" width="46.8" height="3.8"/><rect class="bar ch" x="705.2" y="155.5" width="46.8" height="0.8"/></g><line class="rule" x1="0" x2="0" y1="10" y2="160"/><g><rect class="hit" x="6.0" y="0" width="62.8" height="160" data-x="37.4" data-title="Week of 2 Aug" data-tip="33 translations · 19 checks · 2 clean"/><rect class="hit" x="68.8" y="0" width="62.8" height="160" data-x="100.3" data-title="Week of 9 Aug" data-tip="60 translations · 14 checks · 8 clean"/><rect class="hit" x="131.7" y="0" width="62.8" height="160" data-x="163.1" data-title="Week of 16 Aug" data-tip="55 translations · 21 checks · 7 clean"/><rect class="hit" x="194.5" y="0" width="62.8" height="160" data-x="225.9" data-title="Week of 23 Aug" data-tip="114 translations · 39 checks · 16 clean"/><rect class="hit" x="257.3" y="0" width="62.8" height="160" data-x="288.8" data-title="Week of 30 Aug" data-tip="72 translations · 14 checks · 8 clean"/><rect class="hit" x="320.2" y="0" width="62.8" height="160" data-x="351.6" data-title="Week of 6 Sep" data-tip="42 translations · 6 checks · 4 clean"/><rect class="hit" x="383.0" y="0" width="62.8" height="160" data-x="414.4" data-title="Week of 13 Sep" data-tip="62 translations · 14 checks · 7 clean"/><rect class="hit" x="445.8" y="0" width="62.8" height="160" data-x="477.3" data-title="Week of 20 Sep" data-tip="8 translations · 0 checks"/><rect class="hit" x="508.7" y="0" width="62.8" height="160" data-x="540.1" data-title="Week of 27 Sep" data-tip="68 translations · 4 checks · 1 clean"/><rect class="hit" x="571.5" y="0" width="62.8" height="160" data-x="602.9" data-title="Week of 4 Oct" data-tip="34 translations · 0 checks"/><rect class="hit" x="634.3" y="0" width="62.8" height="160" data-x="665.8" data-title="Week of 11 Oct" data-tip="36 translations · 1 check · 0 clean"/><rect class="hit" x="697.2" y="0" width="62.8" height="160" data-x="728.6" data-title="Week of 18 Oct" data-tip="5 translations · 1 check · 0 clean"/></g></svg><div class="aw-tip" role="status"></div></div>
           <div class="aw-legend"><span><i class="tr"></i>Translations</span><span><i class="ch"></i>Checks</span></div>
         </div>
         <div class="aw-two">
@@ -1390,7 +1508,7 @@ footer .social:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 v
     <p class="lede rise" style="margin-top:18px">A product that teaches has to be honest about how often it is right. Each step below was measured on this app, on a Mac, and carries the date of the release that shipped it, or the day it was measured.</p>
 
     <div class="tl-head rise">
-      <span class="tl-hint">August → October, oldest first</span>
+      <span class="tl-hint">August → December, oldest first</span>
       <div class="tl-nav"><button type="button" id="tl-prev" aria-label="Earlier steps" disabled>←</button><button type="button" id="tl-next" aria-label="Later steps">→</button></div>
     </div>
     <ol class="timeline" id="timeline" tabindex="0" aria-label="Development timeline, scrolls sideways">
@@ -1402,12 +1520,15 @@ footer .social:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 v
       <li class="rise"><div class="entry step"><span class="date">2026-10-15</span><span class="ver">re-run</span><div class="num">0.3<small> s</small></div><h3>Re-measured: 116/126 caught, 8/74 false alarms</h3><p>A check with the model warm, on the repacked model: 200 checks in 59 s, one load included. Accuracy 91%.</p></div></li>
       <li class="rise"><div class="entry step"><span class="date">2026-10-19</span><span class="ver">v2.39</span><div class="num">3.55 → 2.05<small> GB</small></div><h3>Repacked on your Mac</h3><p>Audio removed, the image encoder cut to a stub, the word list cut to Thai and English: 3.00 → 2.15 GB in memory, a reload 1.91 → about 1.2 s, and every test answer byte-identical.</p></div></li>
       <li class="rise next"><div class="entry step"><span class="date">2026-10-21</span><span class="ver">beta</span><div class="num">8 → 3<small> false alarms</small></div><h3>Buddy 1.0 replaces Gemma 4 E2B</h3><p>The same model tuned for Thai finance: Thai concepts 291 → 299 of 309, false alarms 8 → 3 of 74, about the same speed (0.43 s for ten words, against 0.40), the same 2.05 GB, and downloaded already packed. In the private beta build.</p></div></li>
+      <li class="rise next"><div class="entry step"><span class="date">2026-12-10</span><span class="ver">PR #24</span><div class="num">1.92 → 0.91<small> s</small></div><h3>Prebuilt SQLite tokenizer cache</h3><p>Bundled Buddy's BPE lookup tables in SQLite. On a 12-word sentence in a fresh process (Apple Silicon Release build), median first translation dropped from 1.92 s (3/6 under 2 s) to 0.91 s (8/8 under 2 s), with identical Thai output.</p></div></li>
+      <li class="rise next"><div class="entry step"><span class="date">2026-12-12</span><span class="ver">PR #26–28</span><div class="num">⌘T / ⌘G → ↵</div><h3>In-place replace &amp; faster cold start</h3><p>Buddy starts loading as soon as the shortcut fires and renders before dictionary lookups finish; new installs download Buddy in the background; Apply correction and Replace selection paste straight back with native ⌘Z Undo.</p></div></li>
     </ol>
 
     <div class="ledger">
       <div class="entry wide rise">
         <table class="models">
-          <thead><tr><th>model</th><th>caught</th><th>false alarms</th><th>accuracy</th><th>per check</th></tr></thead>
+          <caption class="visually-hidden">Grammar checker benchmark results across models</caption>
+          <thead><tr><th scope="col">model</th><th scope="col">caught</th><th scope="col">false alarms</th><th scope="col">accuracy</th><th scope="col">per check</th></tr></thead>
           <tbody>
             <tr class="next"><td>Buddy 1.0 <span class="pill next">beta</span><span class="sub">Gemma 4 E2B, tuned for Thai finance</span></td><td class="n">116/126</td><td class="n">3/74</td><td class="n">94%</td><td class="n">0.3 s</td></tr>
             <tr class="shipped"><td>Gemma 4 E2B <span class="pill">2.39</span></td><td class="n">116/126</td><td class="n">8/74</td><td class="n">91%</td><td class="n">0.3 s</td></tr>
@@ -1434,7 +1555,7 @@ footer .social:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 v
         <h2>Your sentences stay <span class="hl">on your Mac</span>.</h2>
         <ul class="private-list">
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>On the device, offline.</b> Apple's Translation framework and the local model both run on your Mac. Translation works with no network at all.</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>The local model is opt-in.</b> Turn it on in Settings when you want it. Without it, translation is free and still offline.</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Buddy sets itself up in the background.</b> New installs download Buddy 1.0 automatically while Apple translation works right away. Watch progress, cancel, or turn it off in Settings — without it, Apple still translates offline and for free.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Cloud models only if you ask.</b> API mode is off by default. If you turn it on, your keys live in the Keychain, never in a settings file or a backup.</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>No account.</b> Nothing to sign up for, and nothing synced anywhere.</span></li>
         </ul>
@@ -1462,15 +1583,21 @@ footer .social:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 v
         <div class="mp-disc"><div class="mp-disc-h" role="button" tabindex="0" aria-expanded="false"><svg class="ic cr" aria-hidden="true"><use href="#i-chev-r"/></svg><svg class="ic cd" aria-hidden="true"><use href="#i-chev-d"/></svg><svg class="ic " aria-hidden="true"><use href="#i-key"/></svg><span>API providers</span><i class="sp"></i><span class="acc">your own key · billed per call</span></div><div class="mp-disc-b"><div class="ind"><div class="prov"><svg class="ic pc" aria-hidden="true"><use href="#i-chev-r"/></svg><div class="pv"><span class="pn">Anthropic<span class="tag orange">no key</span></span><span class="ps">2 models · billed per call</span></div><i class="sp"></i><span class="btn sm">Add key…</span></div><div class="prov"><svg class="ic pc" aria-hidden="true"><use href="#i-chev-r"/></svg><div class="pv"><span class="pn">OpenAI<span class="tag orange">no key</span></span><span class="ps">2 models · billed per call</span></div><i class="sp"></i><span class="btn sm">Add key…</span></div><div class="prov"><svg class="ic pc" aria-hidden="true"><use href="#i-chev-r"/></svg><div class="pv"><span class="pn">OpenRouter<span class="tag orange">no key</span></span><span class="ps">11 models · free tiers rate-limit · paid ones are ~a cent a check</span></div><i class="sp"></i><span class="btn sm">Add key…</span></div><div class="prov"><svg class="ic pc" aria-hidden="true"><use href="#i-chev-r"/></svg><div class="pv"><span class="pn">Alibaba<span class="tag orange">no key</span></span><span class="ps">4 models · qwen-mt-* are built for translation</span></div><i class="sp"></i><span class="btn sm">Add key…</span></div><div class="prov"><svg class="ic pc" aria-hidden="true"><use href="#i-chev-r"/></svg><div class="pv"><span class="pn">Alibaba · Anthropic<span class="tag orange">no key</span></span><span class="ps">2 models · same key, Anthropic wire format</span></div><i class="sp"></i><span class="btn sm">Add key…</span></div></div></div></div>
         <p class="warn">API models send your text off this Mac and are billed per call. The local models never do either.</p>
       </div>
-      <div class="set-row"><span class="two"><b>Suggest a better translation</b><small>Buddy 1.0 · on-device</small></span><i class="sp"></i><span class="sw on" aria-hidden="true"><i></i></span></div>
-      <div class="set-row in"><span class="two"><b>Write usage examples</b><small>3 sentences per word · adds ~2 s when you tap a word</small></span><i class="sp"></i><span class="sw on" aria-hidden="true"><i></i></span></div>
-      <div class="set-row in"><span class="two"><b>Check my English</b><small>Grammar &amp; wording · ⌘G on a selection</small></span><i class="sp"></i><span class="sw on" aria-hidden="true"><i></i></span></div>
+      <div class="set-row"><span class="two"><b>Suggest a better translation</b><small>Buddy 1.0 · on-device</small></span><i class="sp"></i><button type="button" class="sw on" role="switch" aria-checked="true" aria-label="Suggest a better translation"><i></i></button></div>
+      <div class="set-row in"><span class="two"><b>Write usage examples</b><small>3 sentences per word · adds ~2 s when you tap a word</small></span><i class="sp"></i><button type="button" class="sw on" role="switch" aria-checked="true" aria-label="Write usage examples"><i></i></button></div>
+      <div class="set-row in"><span class="two"><b>Check my English</b><small>Grammar &amp; wording · ⌘G on a selection</small></span><i class="sp"></i><button type="button" class="sw on" role="switch" aria-checked="true" aria-label="Check my English"><i></i></button></div>
       <div class="set-row"><span>Translate with</span><i class="sp"></i><label class="pop"><select aria-label="Translate with" data-note-for="tw-note"><option selected data-note="Both run at once; Buddy usually answers first.">Apple + Buddy</option><option data-note="Apple's on-device translation alone. The model is not used to translate.">Apple only</option><option data-note="About 4× faster than Apple. Falls back to Apple for Thai, or when Buddy has no answer.">Buddy only</option></select><svg class="ic " aria-hidden="true"><use href="#i-chev-d"/></svg></label></div><div class="set-row note" id="tw-note">Both run at once; Buddy usually answers first.</div>
       <div class="set-row"><span>Free memory after</span><i class="sp"></i><label class="pop"><select aria-label="Free memory after" data-note-for="fm-note"><option data-note="Unused for that long, the model is released and the next check waits ~1 s to reload.">5 minutes</option><option selected data-note="Unused for that long, the model is released and the next check waits ~1 s to reload.">10 minutes</option><option data-note="Unused for that long, the model is released and the next check waits ~1 s to reload.">30 minutes</option><option data-note="The model stays in memory — about 2.2 GB — until you quit.">Never</option></select><svg class="ic " aria-hidden="true"><use href="#i-chev-d"/></svg></label></div><div class="set-row note" id="fm-note">Unused for that long, the model is released and the next check waits ~1 s to reload.</div>
     </div>
+    <p class="set-sec sub">Replacement</p>
+    <div class="set-group">
+      <div class="set-row"><span>Apply corrections automatically</span><i class="sp"></i><button type="button" class="sw" role="switch" aria-checked="false" aria-label="Apply corrections automatically"><i></i></button></div>
+      <div class="set-row"><span>Apply a single translation automatically</span><i class="sp"></i><button type="button" class="sw" role="switch" aria-checked="false" aria-label="Apply a single translation automatically"><i></i></button></div>
+      <div class="set-row note">Applies after the corresponding shortcut. Press ⌘Z in the original app to undo.</div>
+    </div>
   </div>
 </div></div>
-        <figcaption>Settings → AI model in the beta build, opened on Change…. The pop-ups work: each choice shows the app's own note.</figcaption>
+        <figcaption>Settings → AI model and Replacement in the beta build, opened on Change…. The pop-ups and switches work interactively.</figcaption>
       </figure>
     </div>
   </div>
@@ -1501,7 +1628,7 @@ footer .social:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 v
     <div class="reqs">
       <div class="req rise"><span class="opt">Required</span><h3>A Mac with Apple Silicon</h3><p>Built for arm64 only. The local model needs unified memory, so an Intel Mac is refused at install rather than given a feature that silently does nothing.</p></div>
       <div class="req rise"><span class="opt">Required</span><h3>macOS 15 Sequoia or newer</h3><p>Apple's on-device translation needs it. The first translation triggers Apple's one-time language download.</p></div>
-      <div class="req rise"><span class="opt">Optional · the local model</span><h3>2.0 GB, once</h3><p>Buddy 1.0 downloads already packed, so nothing is repacked on your Mac. It needs about 2.5 GB of free memory while loaded. Translation itself needs none of this.</p></div>
+      <div class="req rise"><span class="opt">Automatic on new installs · cancellable</span><h3>2.0 GB, once</h3><p>Buddy 1.0 downloads in the background on a new install — already packed, so nothing is repacked on your Mac — and needs about 2.5 GB of free memory while loaded. Apple translation works right away during setup, or with Buddy turned off.</p></div>
     </div>
   </div>
 </section>
@@ -1631,20 +1758,125 @@ footer .social:hover { transform: translate(-1px, -1px); box-shadow: 3px 3px 0 v
       cont.hidden = true;
     });
   }
-  // Example tabs above a panel: show the pane with the same index, in the panel and its caption.
+  // Example tabs above a panel: keyboard arrows, Home/End, and hidden="until-found" sync.
   $$("[data-tabs]").forEach(fig => {
     const tabs = $$("[data-tab]", fig);
-    tabs.forEach(t => t.addEventListener("click", () => {
-      tabs.forEach(o => o.setAttribute("aria-selected", String(o === t)));
-      $$("[data-pane]", fig).forEach(p => { p.hidden = p.dataset.pane !== t.dataset.tab; });
-    }));
+    const selectTab = (target, focusTab = false) => {
+      const idx = target.dataset.tab;
+      tabs.forEach(o => {
+        const active = o === target;
+        o.setAttribute("aria-selected", String(active));
+        o.tabIndex = active ? 0 : -1;
+      });
+      $$("[data-pane]", fig).forEach(p => {
+        const match = p.dataset.pane === idx;
+        if (match) p.hidden = false;
+        else if (p.getAttribute("role") === "tabpanel") p.hidden = "until-found";
+        else p.hidden = true;
+      });
+      if (focusTab) target.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => selectTab(t));
+      t.addEventListener("keydown", e => {
+        let nextIdx = -1;
+        if (e.key === "ArrowRight") nextIdx = (i + 1) % tabs.length;
+        else if (e.key === "ArrowLeft") nextIdx = (i - 1 + tabs.length) % tabs.length;
+        else if (e.key === "Home") nextIdx = 0;
+        else if (e.key === "End") nextIdx = tabs.length - 1;
+        if (nextIdx >= 0) {
+          e.preventDefault();
+          selectTab(tabs[nextIdx], true);
+        }
+      });
+    });
+    $$("[role='tabpanel'][data-pane]", fig).forEach(panel => {
+      panel.addEventListener("beforematch", () => {
+        const tab = tabs.find(t => t.dataset.tab === panel.dataset.pane);
+        if (tab) selectTab(tab);
+      });
+    });
   });
+
+  // Apply correction / Replace selection & Undo inside the floating panel demos.
+  $$("[data-replace]").forEach(btn => btn.addEventListener("click", () => {
+    const panel = btn.closest(".mp");
+    if (!panel) return;
+    const src = $(".mp-src", panel);
+    const applied = $(".mp-applied", panel);
+    if (!src || !applied) return;
+    src.textContent = btn.dataset.replace;
+    if (btn.dataset.lang) src.setAttribute("lang", btn.dataset.lang);
+    else src.removeAttribute("lang");
+    src.classList.remove("editable");
+    src.classList.add("replaced");
+    const msg = $(".ap-msg", applied);
+    if (msg) {
+      msg.textContent = btn.dataset.who === "Correction"
+        ? "Applied · ⌘Z in your app to undo"
+        : `Replaced with ${btn.dataset.who} · ⌘Z to undo`;
+    }
+    applied.hidden = false;
+  }));
+  $$(".undo-btn").forEach(btn => btn.addEventListener("click", () => {
+    const panel = btn.closest(".mp");
+    if (!panel) return;
+    const src = $(".mp-src", panel);
+    const applied = $(".mp-applied", panel);
+    if (!src || !applied) return;
+    if (src.dataset.origHtml != null) src.innerHTML = src.dataset.origHtml;
+    else if (src.dataset.orig != null) src.textContent = src.dataset.orig;
+    src.removeAttribute("lang");
+    src.classList.remove("replaced");
+    src.classList.add("editable");
+    applied.hidden = true;
+  }));
+
+  // Copy buttons inside the Translate / Check panels.
+  $$("[data-copy]").forEach(btn => btn.addEventListener("click", () => {
+    const label = btn.querySelector("span");
+    const prevText = label ? label.textContent : "";
+    const flash = () => {
+      btn.classList.add("copied");
+      if (label) label.textContent = "Copied";
+      clearTimeout(btn._copyTimer);
+      btn._copyTimer = setTimeout(() => {
+        btn.classList.remove("copied");
+        if (label) label.textContent = prevText;
+      }, 1200);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(btn.dataset.copy).then(flash, flash);
+    } else {
+      flash();
+    }
+  }));
+
+  // Tap-to-reveal Thai translations inside the Word Examples drawer.
+  $$(".ex-btn").forEach(btn => btn.addEventListener("click", () => {
+    const expanded = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!expanded));
+  }));
+
+  // Interactive toggle switches inside the Settings preview.
+  $$("button.sw[role='switch']").forEach(sw => sw.addEventListener("click", () => {
+    const on = sw.getAttribute("aria-checked") === "true";
+    sw.setAttribute("aria-checked", String(!on));
+    sw.classList.toggle("on", !on);
+  }));
+
   // The app's disclosure rows and its "Why this is wrong" toggle.
   const toggle = (box, head) => { const open = box.classList.toggle("open"); head.setAttribute("aria-expanded", String(open)); };
   $$(".mp-disc:not([data-static]) > .mp-disc-h, .why-t").forEach(h => {
     const box = h.closest(".mp-disc, .why-d");
     h.addEventListener("click", () => toggle(box, h));
-    h.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(box, h); } });
+    h.addEventListener("keydown", e => {
+      if (e.key === "Enter") { e.preventDefault(); toggle(box, h); }
+      if (e.key === " ") { e.preventDefault(); }
+    });
+    h.addEventListener("keyup", e => {
+      if (e.key === " ") { e.preventDefault(); toggle(box, h); }
+    });
   });
 
   // Rise in on scroll, and grow the chart when it is seen.

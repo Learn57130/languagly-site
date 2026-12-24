@@ -101,7 +101,7 @@ body {
   font-size: 17px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 :lang(th), .th { font-family: var(--thai); }
 a { color: inherit; }
@@ -138,7 +138,7 @@ p { margin: 0 0 1em; }
   background:
     radial-gradient(120% 80% at 80% 0%, rgba(255, 255, 255, .22), transparent 60%),
     linear-gradient(180deg, var(--sky-top), var(--sky-bottom));
-  overflow: hidden;
+  overflow: clip;
   isolation: isolate;
 }
 .sky::after {
@@ -1381,9 +1381,118 @@ button.hist-row:focus-visible,
   color: var(--aw-text);
 }
 .aw-ask-ans[hidden] { display: none; }
+
+/* ---------- Scroll-linked animations ---------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  z-index: 100;
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--blue), #38bdf8 55%, var(--sun));
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+.sky-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scroll-progress { display: none; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    @keyframes scroll-prog {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+    .scroll-progress {
+      animation: scroll-prog auto linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+  @supports ((animation-timeline: view()) and (animation-range: entry)) {
+    .sky { view-timeline: --sky block; }
+    @keyframes sky-parallax {
+      from { transform: translateY(0); }
+      to { transform: translateY(var(--py, 70px)); }
+    }
+    @keyframes buddy-parallax {
+      from { transform: translateY(0) scale(1); }
+      to { transform: translateY(52px) scale(.94); }
+    }
+    .sky-layer {
+      animation: sky-parallax auto linear both;
+      animation-timeline: --sky;
+      animation-range: exit 0% exit 100%;
+    }
+    .sky-layer.sl-1 { --py: 72px; }
+    .sky-layer.sl-2 { --py: 108px; }
+    .sky-layer.sl-3 { --py: 132px; }
+    .sky-layer.sl-4 { --py: 54px; }
+    .sky .buddy {
+      animation: buddy-parallax auto linear both;
+      animation-timeline: --sky;
+      animation-range: exit 0% exit 100%;
+    }
+
+    @keyframes hl-sweep {
+      from { background-size: 0% 58%; }
+      to { background-size: 100% 58%; }
+    }
+    .hl, .mission blockquote em {
+      animation: hl-sweep auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 15% cover 42%;
+    }
+
+    .js .app-fig.rise,
+    .js .appwin.rise,
+    .js .ticket.rise,
+    .js .coming.rise,
+    .js .timeline li.rise {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+    @keyframes panel-glide {
+      from { opacity: .25; transform: translateY(32px) scale(.975); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .app-fig, .appwin, .coming {
+      animation: panel-glide auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% cover 34%;
+    }
+    @keyframes ticket-settle {
+      from { opacity: .3; transform: translateY(28px) rotate(-2deg); }
+      to { opacity: 1; transform: translateY(0) rotate(0deg); }
+    }
+    .ticket {
+      animation: ticket-settle auto linear both;
+      animation-timeline: view(block);
+      animation-range: entry 0% cover 36%;
+    }
+
+    @keyframes tl-focus {
+      entry 0% { opacity: .55; transform: scale(.92); }
+      entry 100%, exit 0% { opacity: 1; transform: scale(1); }
+      exit 100% { opacity: .55; transform: scale(.92); }
+    }
+    .timeline li {
+      animation: tl-focus auto linear both;
+      animation-timeline: view(inline);
+    }
+  }
+}
 </style>
 </head>
 <body>
+<div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -1430,10 +1539,10 @@ button.hist-row:focus-visible,
 </svg>
 <header class="sky" id="top">
   <div class="stars" aria-hidden="true"></div>
-  <svg class="drift d1" viewBox="10 20 86 54" aria-hidden="true"><use href="#cloud"/></svg>
-  <svg class="drift d2" viewBox="10 20 86 54" aria-hidden="true"><use href="#cloud"/></svg>
-  <svg class="drift d3" viewBox="10 20 86 54" aria-hidden="true"><use href="#cloud"/></svg>
-  <svg class="drift d4" viewBox="10 20 86 54" aria-hidden="true"><use href="#cloud"/></svg>
+  <div class="sky-layer sl-1" aria-hidden="true"><svg class="drift d1" viewBox="10 20 86 54"><use href="#cloud"/></svg></div>
+  <div class="sky-layer sl-2" aria-hidden="true"><svg class="drift d2" viewBox="10 20 86 54"><use href="#cloud"/></svg></div>
+  <div class="sky-layer sl-3" aria-hidden="true"><svg class="drift d3" viewBox="10 20 86 54"><use href="#cloud"/></svg></div>
+  <div class="sky-layer sl-4" aria-hidden="true"><svg class="drift d4" viewBox="10 20 86 54"><use href="#cloud"/></svg></div>
 
   <div class="wrap">
     <nav class="top" aria-label="Main">
@@ -2341,6 +2450,18 @@ button.hist-row:focus-visible,
   } else {
     $$(".rise").forEach(el => el.classList.add("in"));
     grow();
+  }
+
+  const sp = $("#scroll-progress");
+  if (sp && !CSS.supports("animation-timeline", "scroll()") && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+    let spFrame = 0;
+    const updateSp = () => {
+      spFrame = 0;
+      const max = document.documentElement.scrollHeight - innerHeight;
+      sp.style.transform = `scaleX(${max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0})`;
+    };
+    addEventListener("scroll", () => { if (!spFrame) spFrame = requestAnimationFrame(updateSp); }, { passive: true });
+    updateSp();
   }
 
   $("#year").textContent = new Date().getFullYear();

@@ -1674,7 +1674,7 @@ button.hist-row:focus-visible,
       <div class="copy rise">
         <p class="eyebrow">⌘T · Translate · <span lang="th">แปล</span></p>
         <h2>Two answers, <span class="hl">side by side</span>.</h2>
-        <p class="lede">Apple's Translation framework answers on your Mac. With the local model on, Buddy 1.0, Gemma 4 E2B fine-tuned for Thai finance, translates the same English beside it, and usually first: 0.43 s against Apple's 1.8 s for ten words.</p>
+        <p class="lede">Apple's Translation framework answers on your Mac. With the local model on, Buddy 1.0, Gemma 4 E2B fine-tuned for Thai, translates the same English beside it, and usually first: 0.43 s against Apple's 1.8 s for ten words.</p>
         <p>Each answer is a card, and the words the two disagree on are underlined, so you see where the meaning is in doubt. Beneath each card sit <b>Copy</b> and <b>Replace selection</b> — one click pastes it straight back over what you selected, with native <b>⌘Z</b> Undo in your original app. Settings → <i>Translate with</i> picks Apple + Buddy, Apple only, or Buddy only. Thai → English is always Apple.</p>
         <p class="note">Sentences and answers come from the app's 76-row Thai test corpus, as each engine answered them, and the timings are the measured ones for a sentence that long. Neither is always right, which is why you see both.</p>
       </div>
@@ -1851,7 +1851,7 @@ button.hist-row:focus-visible,
       <li class="rise"><div class="entry step"><span class="date">2026-10-01</span><span class="ver">v2.37</span><div class="num">2.1 → 0.40<small> s</small></div><h3>Gemma translates beside Apple</h3><p>For ten words, Gemma's answer arrives in 0.40 s instead of 2.1 s, by translating your English directly rather than correcting Apple's draft. Apple's own takes 1.8 s.</p></div></li>
       <li class="rise"><div class="entry step"><span class="date">2026-10-15</span><span class="ver">re-run</span><div class="num">0.3<small> s</small></div><h3>Re-measured: 116/126 caught, 8/74 false alarms</h3><p>A check with the model warm, on the repacked model: 200 checks in 59 s, one load included. Accuracy 91%.</p></div></li>
       <li class="rise"><div class="entry step"><span class="date">2026-10-19</span><span class="ver">v2.39</span><div class="num">3.55 → 2.05<small> GB</small></div><h3>Repacked on your Mac</h3><p>Audio removed, the image encoder cut to a stub, the word list cut to Thai and English: 3.00 → 2.15 GB in memory, a reload 1.91 → about 1.2 s, and every test answer byte-identical.</p></div></li>
-      <li class="rise next"><div class="entry step"><span class="date">2026-10-21</span><span class="ver">beta</span><div class="num">8 → 3<small> false alarms</small></div><h3>Buddy 1.0 replaces Gemma 4 E2B</h3><p>The same model tuned for Thai finance: Thai concepts 291 → 299 of 309, false alarms 8 → 3 of 74, about the same speed (0.43 s for ten words, against 0.40), the same 2.05 GB, and downloaded already packed. In the private beta build.</p></div></li>
+      <li class="rise next"><div class="entry step"><span class="date">2026-10-21</span><span class="ver">beta</span><div class="num">8 → 3<small> false alarms</small></div><h3>Buddy 1.0 replaces Gemma 4 E2B</h3><p>The same model tuned for natural Thai: Thai concepts 291 → 299 of 309, false alarms 8 → 3 of 74, about the same speed (0.43 s for ten words, against 0.40), the same 2.05 GB, and downloaded already packed. In the private beta build.</p></div></li>
       <li class="rise next"><div class="entry step"><span class="date">2026-12-10</span><span class="ver">PR #24</span><div class="num">1.92 → 0.91<small> s</small></div><h3>Prebuilt SQLite tokenizer cache</h3><p>Bundled Buddy's BPE lookup tables in SQLite. On a 12-word sentence in a fresh process (Apple Silicon Release build), median first translation dropped from 1.92 s (3/6 under 2 s) to 0.91 s (8/8 under 2 s), with identical Thai output.</p></div></li>
       <li class="rise next"><div class="entry step"><span class="date">2026-12-12</span><span class="ver">PR #26–28</span><div class="num">⌘T / ⌘G → ↵</div><h3>In-place replace &amp; faster cold start</h3><p>Buddy starts loading as soon as the shortcut fires and renders before dictionary lookups finish; new installs download Buddy in the background; Apply correction and Replace selection paste straight back with native ⌘Z Undo.</p></div></li>
     </ol>
@@ -1862,7 +1862,7 @@ button.hist-row:focus-visible,
           <caption class="visually-hidden">Grammar checker benchmark results across models</caption>
           <thead><tr><th scope="col">model</th><th scope="col">caught</th><th scope="col">false alarms</th><th scope="col">accuracy</th><th scope="col">per check</th></tr></thead>
           <tbody>
-            <tr class="next"><td>Buddy 1.0 <span class="pill next">beta</span><span class="sub">Gemma 4 E2B, tuned for Thai finance</span></td><td class="n">116/126</td><td class="n">3/74</td><td class="n">94%</td><td class="n">0.3 s</td></tr>
+            <tr class="next"><td>Buddy 1.0 <span class="pill next">beta</span><span class="sub">Gemma 4 E2B, tuned for Thai</span></td><td class="n">116/126</td><td class="n">3/74</td><td class="n">94%</td><td class="n">0.3 s</td></tr>
             <tr class="shipped"><td>Gemma 4 E2B <span class="pill">2.39</span></td><td class="n">116/126</td><td class="n">8/74</td><td class="n">91%</td><td class="n">0.3 s</td></tr>
             <tr class="retired"><td>Gemma 3 4B <span class="pill grey">retired</span></td><td class="n">109/126</td><td class="n">12/74</td><td class="n">86%</td><td class="n">6.1 s</td></tr>
             <tr class="retired"><td>Qwen 3.5 4B <span class="pill grey">retired</span></td><td class="n">92/126</td><td class="n">1/74</td><td class="n">83%</td><td class="n">2.0 s</td></tr>
@@ -1941,8 +1941,8 @@ button.hist-row:focus-visible,
       <svg class="tile" viewBox="4 6 98 98" aria-hidden="true"><rect x="4" y="6" width="98" height="98" rx="24" fill="url(#skyTile)"/><use href="#tail" fill="#fff"/><use href="#cloud" fill="#fff"/><use href="#faceHello"/></svg>
       <div>
         <p class="eyebrow">In the private beta · Buddy 1.0</p>
-        <h2>Buddy, tuned for <span class="hl">Thai finance</span>.</h2>
-        <p style="color:var(--ink-soft);margin:0">Gemma 4 E2B, fine-tuned on Thai finance. It carries more of the meaning and raises fewer false alarms, at about the same speed and the same memory, and it downloads already packed.</p>
+        <h2>Buddy, tuned for <span class="hl">natural Thai</span>.</h2>
+        <p style="color:var(--ink-soft);margin:0">Gemma 4 E2B, fine-tuned for Thai. It carries more of the meaning and raises fewer false alarms, at about the same speed and the same memory, and it downloads already packed.</p>
         <div class="vs">
           <div><b>299/309</b>Thai concepts, against 291 for Gemma 4 E2B</div>
           <div><b>3/74</b>false alarms, against 8</div>
@@ -1973,7 +1973,7 @@ button.hist-row:focus-visible,
         <h2>Try Languagly <span class="hl">first</span>.</h2>
         <p class="ticket-lede">We're looking for people to use it in their real work and tell us what works and what doesn't. It's free.</p>
         <ul class="beta-list">
-          <li><b>Who:</b> Thai speakers who write English at work — finance especially.</li>
+          <li><b>Who:</b> Thai speakers who read or write English every day — at work, in study, or online.</li>
           <li><b>Your Mac:</b> Apple silicon (M1 or later) and macOS 15 or newer. Intel Macs can't run it.</li>
           <li><b>What we ask:</b> use it in your daily work, and answer a few short questions in a LINE group.</li>
         </ul>

@@ -305,6 +305,77 @@ h3 {
   margin: 0 0 8px;
 }
 
+/* Featured 1-line installer card */
+.quick-card {
+  background: linear-gradient(135deg, #fffbe6 0%, #ffffff 55%, #eef4ff 100%);
+  border: 2.5px solid var(--ink-line);
+  border-radius: 24px;
+  box-shadow: 7px 7px 0 var(--ink-line);
+  padding: 26px 28px;
+  margin-top: 22px;
+  color: #13254f;
+}
+.quick-card h3 { font-size: 22px; margin-bottom: 6px; color: #13254f; }
+.quick-card p { margin: 0 0 12px; color: #3a4a72; font-size: 15px; }
+.quick-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+  background: var(--sun);
+  color: #13254f;
+  border: 1.5px solid var(--ink-line);
+  border-radius: 999px;
+  padding: 2px 10px;
+  margin-bottom: 10px;
+}
+.quick-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  margin-top: 14px;
+  font-size: 14px;
+}
+.dl-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--blue);
+  color: #fff !important;
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 14px;
+  border: 2px solid var(--ink-line);
+  box-shadow: 3px 3px 0 var(--ink-line);
+  transition: translate .12s, box-shadow .12s;
+}
+.dl-btn:hover { translate: -1px -1px; box-shadow: 4px 4px 0 var(--ink-line); }
+.quick-actions a.ghost { color: #1554e8; font-weight: 600; text-decoration: none; border-bottom: 1.5px solid rgba(21, 84, 232, .35); }
+.quick-actions a.ghost:hover { border-bottom-color: #1554e8; }
+.sha-det { margin-top: 10px; font-size: 12.5px; color: #526288; }
+.sha-det summary { cursor: pointer; font-weight: 600; width: fit-content; }
+.sha-det code { display: inline-block; margin-top: 6px; font-size: 11.5px; word-break: break-all; background: rgba(21, 84, 232, .08); color: #13254f; }
+.step-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 9px;
+  margin-left: 8px;
+  vertical-align: middle;
+  font-weight: 500;
+}
+
 /* Prereqs strip */
 .prereqs {
   display: grid;
@@ -810,6 +881,47 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
     </div>
   </section>
 
+  <section id="quick-install" style="padding-top: 12px; padding-bottom: 18px;">
+    <div class="quick-card">
+      <span class="quick-badge">
+        <span class="lang-en">Fastest · Skips Sequoia block</span>
+        <span class="lang-th" lang="th">เร็วที่สุด · ข้ามแจ้งเตือน Sequoia</span>
+      </span>
+      <h3>
+        <span class="lang-en">One-line installer (recommended)</span>
+        <span class="lang-th" lang="th">ติดตั้งด้วยคำสั่งเดียว (แนะนำ)</span>
+      </h3>
+      <p>
+        <span class="lang-en">Checks Apple Silicon + macOS 15+, downloads <code>Languagly-2.40.0.zip</code>, verifies its SHA-256 checksum, installs to <code>/Applications/Languagly.app</code>, and opens it — skipping the macOS 15 Gatekeeper prompt automatically.</span>
+        <span class="lang-th" lang="th">ตรวจสอบชิป Apple Silicon + macOS 15+, ดาวน์โหลด <code>Languagly-2.40.0.zip</code>, ตรวจ SHA-256 checksum, ติดตั้งไปที่ <code>/Applications/Languagly.app</code> และเปิดแอปให้ทันทีโดยไม่ติดหน้าต่างบล็อกของ Sequoia</span>
+      </p>
+      <div class="cmd-box">
+        <code>curl -fsSL https://learn57130.github.io/languagly-site/install.sh | sh</code>
+        <button type="button" class="copy-btn" data-copy="curl -fsSL https://learn57130.github.io/languagly-site/install.sh | sh">
+          <span class="lang-en">Copy</span><span class="lang-th" lang="th">คัดลอก</span>
+        </button>
+      </div>
+      <div class="quick-actions">
+        <a class="dl-btn" href="https://github.com/Learn57130/languagly-updates/releases/download/v2.40.0/Languagly-2.40.0.zip">
+          <span class="lang-en">Download .zip (20 MB)</span>
+          <span class="lang-th" lang="th">ดาวน์โหลด .zip (20 MB)</span>
+        </a>
+        <a class="ghost" href="install.sh" target="_blank" rel="noopener">
+          <span class="lang-en">Inspect install.sh</span>
+          <span class="lang-th" lang="th">ดูโค้ด install.sh</span>
+        </a>
+        <a class="ghost" href="https://github.com/Learn57130/languagly-updates/releases/tag/v2.40.0" target="_blank" rel="noopener">
+          <span class="lang-en">Release notes</span>
+          <span class="lang-th" lang="th">รายละเอียดเวอร์ชัน</span>
+        </a>
+      </div>
+      <details class="sha-det">
+        <summary><span class="lang-en">Verify SHA-256 checksum</span><span class="lang-th" lang="th">ดูค่า SHA-256 checksum</span></summary>
+        <code>e8f2cba0f93d63ed920ccc99cb177519194dad8df86dab9b058b34338ec67400</code>
+      </details>
+    </div>
+  </section>
+
   <section id="steps">
     <p class="eyebrow">
       <span class="lang-en">Step by step</span>
@@ -828,11 +940,12 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
           <h3>
             <span class="lang-en">Unzip and drag to Applications</span>
             <span class="lang-th" lang="th">แตกไฟล์ .zip แล้วลากไปที่ Applications</span>
+            <span class="step-tag"><span class="lang-en">Manual only</span><span class="lang-th" lang="th">เฉพาะติดตั้งเอง</span></span>
           </h3>
           <ol class="step-list">
             <li>
-              <span class="lang-en">Double-click the beta archive you received (for example <code>Languagly-2.40.0.zip</code>) to extract <b>Languagly.app</b>.</span>
-              <span class="lang-th" lang="th">ดับเบิลคลิกไฟล์ <code>Languagly-2.40.0.zip</code> ที่ได้รับเพื่อแตกออกมาเป็นแอป <b>Languagly.app</b></span>
+              <span class="lang-en">Download <a href="https://github.com/Learn57130/languagly-updates/releases/download/v2.40.0/Languagly-2.40.0.zip"><code>Languagly-2.40.0.zip</code></a> and double-click it to extract <b>Languagly.app</b>.</span>
+              <span class="lang-th" lang="th">ดาวน์โหลด <a href="https://github.com/Learn57130/languagly-updates/releases/download/v2.40.0/Languagly-2.40.0.zip"><code>Languagly-2.40.0.zip</code></a> แล้วดับเบิลคลิกเพื่อแตกออกมาเป็นแอป <b>Languagly.app</b></span>
             </li>
             <li>
               <span class="lang-en">Drag <b>Languagly.app</b> into your <b>Applications</b> folder (<code>/Applications</code>). Avoid running it straight from Downloads so Accessibility permissions and future updates stay attached.</span>
@@ -849,6 +962,7 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
           <h3>
             <span class="lang-en">Allow first launch on macOS 15 Sequoia</span>
             <span class="lang-th" lang="th">อนุญาตการเปิดครั้งแรกบน macOS 15 Sequoia</span>
+            <span class="step-tag"><span class="lang-en">Manual only</span><span class="lang-th" lang="th">เฉพาะติดตั้งเอง</span></span>
           </h3>
           <div class="callout">
             <span class="lang-en"><b>Why macOS blocks the first open:</b> The private beta is signed with a personal development certificate and is not notarized with Apple yet. macOS 15 Sequoia removed the old right-click → Open bypass, so use either method below once.</span>

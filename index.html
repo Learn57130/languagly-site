@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,10 +10,23 @@
 <meta property="og:description" content="Translate Thai ↔ English and proofread your English from the Mac menu bar. On the device, offline, and measured.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://learn57130.github.io/languagly-site/">
-<meta property="og:image" content="https://learn57130.github.io/languagly-site/apple-touch-icon.png">
+<meta property="og:image" content="https://learn57130.github.io/languagly-site/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <link rel="canonical" href="https://learn57130.github.io/languagly-site/">
-<meta name="twitter:card" content="summary">
-<script>document.documentElement.classList.add("js")</script>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://learn57130.github.io/languagly-site/og-image.png">
+<script>
+  document.documentElement.classList.add("js");
+  try {
+    const q = new URLSearchParams(location.search).get("lang");
+    const saved = q === "th" || q === "en" ? q : (localStorage.getItem("lg-lang") || localStorage.getItem("lg-install-lang"));
+    if (saved === "th" || saved === "en") {
+      document.documentElement.dataset.lang = saved;
+      document.documentElement.lang = saved;
+    }
+  } catch {}
+</script>
 <link rel="icon" type="image/svg+xml" href="icon.svg">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1382,6 +1395,70 @@ button.hist-row:focus-visible,
 }
 .aw-ask-ans[hidden] { display: none; }
 
+/* Bilingual toggle & always-visible mobile nav controls */
+html[data-lang="en"] .lang-th { display: none !important; }
+html[data-lang="th"] .lang-en { display: none !important; }
+.nav-right { display: flex; align-items: center; gap: 10px; }
+.nav-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+.lang-toggle {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(19, 37, 79, .28);
+  border: 1.5px solid rgba(255, 255, 255, .42);
+}
+.lang-toggle button {
+  border: 0;
+  background: transparent;
+  color: #fff;
+  font: 700 12.5px/1 var(--body);
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background .15s, color .15s;
+}
+.lang-toggle button[aria-pressed="true"] { background: var(--sun); color: #13254f; }
+.lang-toggle button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.nav-cta-m {
+  text-decoration: none;
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--sun);
+  color: #13254f;
+  border: 2px solid var(--ink-line);
+  box-shadow: 2px 2px 0 var(--ink-line);
+  white-space: nowrap;
+  transition: translate .15s, box-shadow .15s, background .2s;
+}
+.nav-cta-m:hover { background: var(--sun-deep); translate: -1px -1px; box-shadow: 3px 3px 0 var(--ink-line); }
+.cta-sub {
+  font-size: 14.5px;
+  color: rgba(255, 255, 255, .92);
+  text-decoration: none;
+  font-weight: 600;
+  margin-top: 6px;
+  border-bottom: 1.5px solid rgba(255, 255, 255, .45);
+}
+.cta-sub:hover { color: #fff; border-bottom-color: #fff; }
+.beta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.btn.secondary {
+  background: var(--card);
+  color: var(--ink-line);
+  border: 2px solid var(--ink-line);
+  box-shadow: 3px 3px 0 var(--ink-line);
+  font-size: 15px;
+  padding: 12px 18px;
+}
+.btn.secondary:hover { background: var(--paper-2); }
+@media (max-width: 640px) {
+  .brand { font-size: 18px; }
+  .brand img { width: 32px; height: 32px; }
+  .nav-cta-m { font-size: 12.5px; padding: 6px 11px; }
+  .lang-toggle button { font-size: 12px; padding: 5px 8px; }
+}
+
 /* ---------- Scroll-linked animations ---------- */
 .scroll-progress {
   position: fixed;
@@ -1547,28 +1624,42 @@ button.hist-row:focus-visible,
   <div class="wrap">
     <nav class="top" aria-label="Main">
       <a class="brand" href="#top"><img src="icon.svg" alt="" width="38" height="38">Languagly</a>
-      <ul>
-        <li><a href="#translate">Translate</a></li>
-        <li><a href="#check">Check</a></li>
-        <li><a href="#measured">Measured</a></li>
-        <li><a href="#private">Private</a></li>
-        <li><a href="#requirements">Requirements</a></li>
-        <li><a href="install.html">Install</a></li>
-        <li><a class="nav-cta" href="#beta">Join the beta</a></li>
-      </ul>
+      <div class="nav-right">
+        <ul>
+          <li><a href="#translate"><span class="lang-en">Translate</span><span class="lang-th" lang="th">แปล</span></a></li>
+          <li><a href="#check"><span class="lang-en">Check</span><span class="lang-th" lang="th">ตรวจ</span></a></li>
+          <li><a href="#measured"><span class="lang-en">Measured</span><span class="lang-th" lang="th">ผลวัด</span></a></li>
+          <li><a href="#private"><span class="lang-en">Private</span><span class="lang-th" lang="th">ส่วนตัว</span></a></li>
+          <li><a href="#requirements"><span class="lang-en">Requirements</span><span class="lang-th" lang="th">สเปก</span></a></li>
+        </ul>
+        <div class="nav-actions">
+          <div class="lang-toggle" role="group" aria-label="Language">
+            <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
+            <button type="button" data-lang-btn="th" aria-pressed="false">ไทย</button>
+          </div>
+          <a class="nav-cta-m" href="install.html"><span class="lang-en">Install free</span><span class="lang-th" lang="th">ติดตั้งฟรี</span></a>
+        </div>
+      </div>
     </nav>
 
     <div class="hero">
       <div>
-        <div class="status lift">Private beta · registration open</div>
-        <h1 class="lift" aria-label="Your always language buddy.">Your <span class="soft">always</span> <span class="swap" aria-hidden="true"><span class="w">language</span><span class="w th" lang="th">ภาษา</span></span> buddy.</h1>
-        <p class="lede lift">Languagly lives in your Mac's menu bar. It translates Thai ↔ English and proofreads your English, on your Mac and offline, and every word you look up and every sentence you check becomes practice.</p>
+        <div class="status lift"><span class="lang-en">Open beta · free for Mac</span><span class="lang-th" lang="th">เปิดให้ลองฟรี · macOS</span></div>
+        <h1 class="lift" aria-label="Your always language buddy.">
+          <span class="lang-en">Your <span class="soft">always</span> <span class="swap" aria-hidden="true"><span class="w">language</span><span class="w th" lang="th">ภาษา</span></span> buddy.</span>
+          <span class="lang-th" lang="th">เพื่อนคู่ใจ<span class="soft">เรื่องภาษา</span><br>บนแถบเมนู Mac</span>
+        </h1>
+        <p class="lede lift">
+          <span class="lang-en">Languagly lives in your Mac's menu bar. It translates Thai ↔ English and proofreads your English, on your Mac and offline, and every word you look up and every sentence you check becomes practice.</span>
+          <span class="lang-th" lang="th">แปลอังกฤษ ↔ ไทย และตรวจแก้ภาษาอังกฤษได้ทุกแอปบน Mac ทำงานออฟไลน์บนเครื่อง พร้อมเปลี่ยนทุกคำที่เปิดดูและทุกประโยคที่ตรวจให้เป็นแบบฝึกหัดจำแม่น</span>
+        </p>
         <div class="keys lift">
-          <div class="key"><kbd>⌘T</kbd><span>Translate<small>anything you select, in any app</small></span></div>
-          <div class="key"><kbd>⌘G</kbd><span>Check your English<small>the rule, then the fix</small></span></div>
+          <div class="key"><kbd>⌘T</kbd><span><span class="lang-en">Translate</span><span class="lang-th" lang="th">แปลภาษา</span><small><span class="lang-en">anything you select, in any app</span><span class="lang-th" lang="th">ไฮไลต์ตรงไหน แปลตรงนั้น</span></small></span></div>
+          <div class="key"><kbd>⌘G</kbd><span><span class="lang-en">Check your English</span><span class="lang-th" lang="th">ตรวจแก้ภาษาอังกฤษ</span><small><span class="lang-en">the rule, then the fix</span><span class="lang-th" lang="th">บอกเหตุผล พร้อมแก้ทับได้ทันที</span></small></span></div>
         </div>
         <div class="cta lift">
-          <a class="btn" href="#beta">Join the private beta</a>
+          <a class="btn" href="install.html"><span class="lang-en">Install free for Mac</span><span class="lang-th" lang="th">ติดตั้งฟรีสำหรับ Mac</span></a>
+          <a class="cta-sub" href="#beta"><span class="lang-en">Join tester group (LINE) →</span><span class="lang-th" lang="th">เข้าร่วมกลุ่มผู้ทดสอบ (LINE) →</span></a>
         </div>
       </div>
 
@@ -1614,11 +1705,14 @@ button.hist-row:focus-visible,
 <section class="mission">
   <div class="wrap">
     <p class="eyebrow rise">Why it exists · <span lang="th">ทำไมต้องมี</span></p>
-    <blockquote class="rise">Language is the gate to the world's knowledge. We help you <em>open it yourself</em>, not have AI walk through it for you.</blockquote>
+    <blockquote class="rise">
+      <span class="lang-en">Language is the gate to the world's knowledge. We help you <em>open it yourself</em>, not have AI walk through it for you.</span>
+      <span class="lang-th" lang="th">ภาษาคือประตูสู่ความรู้ของโลก เราช่วยคุณ<em>เปิดประตูนั้นด้วยตัวเอง</em> ไม่ใช่ให้ AI เดินผ่านแทนคุณ</span>
+    </blockquote>
     <div class="promise">
-      <div class="rise"><b>Learn from your own work</b>Every word you look up and every sentence you check becomes practice.</div>
-      <div class="rise"><b>One keystroke, anywhere</b>⌘T translates and ⌘G checks without leaving what you are doing.</div>
-      <div class="rise"><b>Private</b>Translation and checking run on your Mac and work offline. Cloud models are opt-in.</div>
+      <div class="rise"><b><span class="lang-en">Learn from your own work</span><span class="lang-th" lang="th">เรียนจากงานจริงของคุณ</span></b><span class="lang-en">Every word you look up and every sentence you check becomes practice.</span><span class="lang-th" lang="th">ทุกคำที่เปิดดูและทุกประโยคที่ตรวจจะกลายเป็นแบบฝึกหัด</span></div>
+      <div class="rise"><b><span class="lang-en">One keystroke, anywhere</span><span class="lang-th" lang="th">ปุ่มเดียว ใช้ได้ทุกแอป</span></b><span class="lang-en">⌘T translates and ⌘G checks without leaving what you are doing.</span><span class="lang-th" lang="th">⌘T แปล และ ⌘G ตรวจ โดยไม่ต้องสลับหน้าต่าง</span></div>
+      <div class="rise"><b><span class="lang-en">Private</span><span class="lang-th" lang="th">เป็นส่วนตัว</span></b><span class="lang-en">Translation and checking run on your Mac and work offline. Cloud models are opt-in.</span><span class="lang-th" lang="th">แปลและตรวจทำงานบน Mac และออฟไลน์ได้ คลาวด์เปิดเฉพาะตอนคุณเลือก</span></div>
     </div>
   </div>
 </section>
@@ -1970,22 +2064,27 @@ button.hist-row:focus-visible,
   <div class="wrap">
     <div class="ticket rise">
       <div class="ticket-main">
-        <p class="eyebrow">Private beta · registration open · <span lang="th">เปิดรับสมัคร</span></p>
-        <h2>Try Languagly <span class="hl">first</span>.</h2>
-        <p class="ticket-lede">We're looking for people to use it in their real work and tell us what works and what doesn't. It's free.</p>
+        <p class="eyebrow"><span class="lang-en">Open Mac beta · free</span><span class="lang-th" lang="th">เบตาเปิดให้ลองฟรี · macOS</span></p>
+        <h2><span class="lang-en">Install Languagly <span class="hl">today</span>.</span><span class="lang-th" lang="th">ติดตั้ง Languagly <span class="hl">วันนี้เลย</span></span></h2>
+        <p class="ticket-lede">
+          <span class="lang-en">Try v2.40.0 free on your Apple Silicon Mac — takes two minutes with our one-line installer. Want to share feedback and help shape what's next? Join our tester LINE group.</span>
+          <span class="lang-th" lang="th">ทดลองใช้ v2.40.0 ฟรีบน Mac ชิป Apple Silicon ติดตั้งเสร็จใน 2 นาทีด้วยคำสั่งเดียว หรือร่วมส่งฟีดแบ็กในกลุ่มผู้ทดสอบ LINE</span>
+        </p>
         <ul class="beta-list">
-          <li><b>Who:</b> Thai speakers who read or write English every day — at work, in study, or online.</li>
-          <li><b>Your Mac:</b> Apple silicon (M1 or later) and macOS 15 or newer. Intel Macs can't run it.</li>
-          <li><b>What we ask:</b> use it in your daily work, and answer a few short questions in a LINE group.</li>
+          <li><b><span class="lang-en">Who:</span><span class="lang-th" lang="th">เหมาะกับ:</span></b> <span class="lang-en">Thai speakers who read or write English every day — at work, in study, or online.</span><span class="lang-th" lang="th">คนไทยที่อ่านหรือเขียนภาษาอังกฤษทุกวัน ทั้งทำงาน เรียน และออนไลน์</span></li>
+          <li><b><span class="lang-en">Your Mac:</span><span class="lang-th" lang="th">สเปก Mac:</span></b> <span class="lang-en">Apple silicon (M1 or later) and macOS 15 or newer. Intel Macs can't run it.</span><span class="lang-th" lang="th">Apple Silicon (M1 ขึ้นไป) และ macOS 15 ขึ้นไป ไม่รองรับเครื่อง Intel</span></li>
+          <li><b><span class="lang-en">Price:</span><span class="lang-th" lang="th">ราคา:</span></b> <span class="lang-en">Free during beta. On-device and offline — no account needed.</span><span class="lang-th" lang="th">ฟรีตลอดช่วงเบตา ทำงานบนเครื่องแบบออฟไลน์ ไม่ต้องสมัครบัญชี</span></li>
         </ul>
-        <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSdyseIk_JkoHY5NktrhhmP4EWLlCd5V6NfQVZ-DakTPMLW_qw/viewform" target="_blank" rel="noopener">Register for the beta <span lang="th">· ลงทะเบียน</span></a>
-        <p class="beta-note">A two-minute Google Form, in Thai and English. We choose testers to cover different kinds of Mac, so not everyone is picked — we'll email you if you are. Your answers are used only for this beta and deleted when it ends.</p>
-        <p class="beta-note">Already invited and have the beta zip? Follow the <a href="install.html"><b>2-minute install guide →</b></a></p>
+        <div class="beta-actions">
+          <a class="btn" href="install.html"><span class="lang-en">Install free for Mac →</span><span class="lang-th" lang="th">ติดตั้งฟรีสำหรับ Mac →</span></a>
+          <a class="btn secondary" href="https://docs.google.com/forms/d/e/1FAIpQLSdyseIk_JkoHY5NktrhhmP4EWLlCd5V6NfQVZ-DakTPMLW_qw/viewform" target="_blank" rel="noopener"><span class="lang-en">Join tester group (LINE)</span><span class="lang-th" lang="th">เข้าร่วมกลุ่มผู้ทดสอบ</span></a>
+        </div>
+        <p class="beta-note"><span class="lang-en">The feedback form takes two minutes (Thai and English). Your answers are used only for this beta.</span><span class="lang-th" lang="th">แบบฟอร์มเข้าร่วมกลุ่มใช้เวลา 2 นาที ใช้เพื่อปรับปรุงเบตานี้เท่านั้น</span></p>
       </div>
       <div class="ticket-stub" aria-hidden="true">
         <svg class="tile" viewBox="4 6 98 98" aria-hidden="true"><rect x="4" y="6" width="98" height="98" rx="24" fill="url(#skyTile)"/><use href="#tail" fill="#fff"/><use href="#cloud" fill="#fff"/><use href="#faceProud"/></svg>
-        <p class="stub-title">Beta pass</p>
-        <p class="stub-th" lang="th">บัตรผู้ทดสอบ</p>
+        <p class="stub-title">Open beta</p>
+        <p class="stub-th" lang="th">ลองใช้ฟรี</p>
         <dl>
           <div><dt>Mac</dt><dd>Apple silicon</dd></div>
           <div><dt>Price</dt><dd>Free</dd></div>
@@ -2004,7 +2103,7 @@ button.hist-row:focus-visible,
         <a class="brand" href="#top"><img src="icon.svg" alt="" width="32" height="32">Languagly</a>
         <p class="by">by Learn Level UP</p>
         <a class="social" href="https://www.facebook.com/profile.php?id=61574321326810" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg>Learn Level UP on Facebook</a>
-        <p>Your always language buddy. In private beta, not yet available to download — <a href="#beta">join the beta</a> · <a href="install.html">install guide</a>.</p>
+        <p>Your always language buddy. Free Mac beta — <a href="install.html">install now</a> or <a href="#beta">join the tester group</a>.</p>
       </div>
       <div>
         <p>Buddy 1.0 is a modified version of Gemma 4 E2B. Gemma is provided under and subject to the <a href="https://ai.google.dev/gemma/terms">Gemma Terms of Use</a> and the <a href="https://ai.google.dev/gemma/prohibited_use_policy">Prohibited Use Policy</a>. The weights are not bundled: the app downloads Buddy 1.0 from <a href="https://huggingface.co/Learn57130/buddy-1.0">Hugging Face</a> at one pinned version.</p>
@@ -2466,6 +2565,18 @@ button.hist-row:focus-visible,
     addEventListener("scroll", () => { if (!spFrame) spFrame = requestAnimationFrame(updateSp); }, { passive: true });
     updateSp();
   }
+
+  // Bilingual EN / ไทย toggle (synced with install.html via lg-lang)
+  const langBtns = $$("[data-lang-btn]");
+  const setLang = lang => {
+    const next = lang === "th" ? "th" : "en";
+    document.documentElement.dataset.lang = next;
+    document.documentElement.lang = next;
+    langBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.langBtn === next)));
+    try { localStorage.setItem("lg-lang", next); } catch {}
+  };
+  langBtns.forEach(b => b.addEventListener("click", () => setLang(b.dataset.langBtn)));
+  setLang(document.documentElement.dataset.lang || "en");
 
   $("#year").textContent = new Date().getFullYear();
 })();

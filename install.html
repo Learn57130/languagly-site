@@ -10,13 +10,17 @@
 <meta property="og:description" content="Set up Languagly on your Mac in two minutes. Covers macOS 15 Sequoia first launch, Accessibility, Buddy 1.0 download, and quick verification.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://learn57130.github.io/languagly-site/install.html">
-<meta property="og:image" content="https://learn57130.github.io/languagly-site/apple-touch-icon.png">
+<meta property="og:image" content="https://learn57130.github.io/languagly-site/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://learn57130.github.io/languagly-site/og-image.png">
 <link rel="canonical" href="https://learn57130.github.io/languagly-site/install.html">
 <script>
   document.documentElement.classList.add("js");
   try {
     const q = new URLSearchParams(location.search).get("lang");
-    const saved = q === "th" || q === "en" ? q : localStorage.getItem("lg-install-lang");
+    const saved = q === "th" || q === "en" ? q : (localStorage.getItem("lg-lang") || localStorage.getItem("lg-install-lang"));
     if (saved === "th" || saved === "en") {
       document.documentElement.dataset.lang = saved;
       document.documentElement.lang = saved;
@@ -770,7 +774,33 @@ footer .social {
 }
 footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
 
+/* Mobile "Copy link for your Mac" helper */
+.mobile-tip {
+  display: none;
+  background: var(--note);
+  color: #13254f;
+  border: 2px solid var(--ink-line);
+  border-radius: 18px;
+  box-shadow: 5px 5px 0 var(--ink-line);
+  padding: 16px 18px;
+  margin-top: 20px;
+  gap: 10px;
+}
+.mobile-tip b { display: block; font-size: 15.5px; margin-bottom: 2px; }
+.mobile-tip p { margin: 0 0 10px; font-size: 14px; color: #3a4a72; }
+.mobile-copy-btn {
+  border: 2px solid var(--ink-line);
+  background: #13254f;
+  color: #fff;
+  font: 700 14px var(--body);
+  padding: 9px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  width: 100%;
+}
+.mobile-copy-btn.copied { background: var(--green-ink); border-color: var(--ink-line); }
 @media (max-width: 780px) {
+  .mobile-tip { display: block; }
   .hero { grid-template-columns: 1fr; padding-bottom: 72px; }
   .hero-buddy { width: 150px; justify-self: start; }
   .prereqs, .model-grid { grid-template-columns: 1fr; }
@@ -814,22 +844,22 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
     <div class="hero">
       <div>
         <p class="eyebrow">
-          <span class="lang-en">Private beta · Install guide</span>
-          <span class="lang-th" lang="th">เบตาส่วนตัว · คู่มือติดตั้ง</span>
+          <span class="lang-en">Open Mac beta · Install guide</span>
+          <span class="lang-th" lang="th">เบตาเปิดให้ลองฟรี · คู่มือติดตั้ง</span>
         </p>
         <h1>
           <span class="lang-en">Set up Languagly in <span class="hl">two minutes</span>.</span>
           <span class="lang-th" lang="th">ติดตั้ง Languagly ใน <span class="hl">2 นาที</span></span>
         </h1>
         <p class="lede">
-          <span class="lang-en">For accepted private beta testers installing <code>Languagly-2.40.0.zip</code> on macOS 15 Sequoia or newer. Follow the six short steps below — and keep this page handy for the first-launch security prompt.</span>
-          <span class="lang-th" lang="th">สำหรับผู้ทดสอบเบตาที่ได้รับไฟล์ <code>Languagly-2.40.0.zip</code> บน macOS 15 Sequoia ขึ้นไป ทำตาม 6 ขั้นตอนสั้น ๆ ด้านล่างได้เลย พร้อมวิธีผ่านหน้าต่างความปลอดภัยครั้งแรก</span>
+          <span class="lang-en">Install <code>Languagly 2.40.0</code> free on macOS 15 Sequoia or newer (Apple Silicon). Use the one-line installer below for the fastest setup — or follow the manual steps.</span>
+          <span class="lang-th" lang="th">ติดตั้ง <code>Languagly 2.40.0</code> ฟรีบน macOS 15 Sequoia ขึ้นไป (Apple Silicon) ใช้คำสั่งเดียวด้านล่างเพื่อติดตั้งแบบเร็วที่สุด หรือทำตามขั้นตอนแบบติดตั้งเองก็ได้</span>
         </p>
         <div class="hero-meta">
           <span class="hero-pill">v2.40.0 beta · arm64 · macOS 15+</span>
           <a href="index.html#beta">
-            <span class="lang-en">Not in the beta yet? Register here →</span>
-            <span class="lang-th" lang="th">ยังไม่ได้สมัครเบตา? ลงทะเบียนที่นี่ →</span>
+            <span class="lang-en">Join tester group (LINE) →</span>
+            <span class="lang-th" lang="th">เข้าร่วมกลุ่มผู้ทดสอบ (LINE) →</span>
           </a>
         </div>
       </div>
@@ -881,6 +911,16 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
     </div>
   </section>
 
+  <section id="mobile-tip-wrap" style="padding: 0;">
+    <div class="mobile-tip" id="mobile-tip">
+      <b><span class="lang-en">On your phone?</span><span class="lang-th" lang="th">เปิดดูบนมือถืออยู่ใช่ไหม?</span></b>
+      <p><span class="lang-en">Languagly runs on Mac (Apple Silicon). Copy this link to open it on your Mac later.</span><span class="lang-th" lang="th">Languagly ใช้บน Mac (Apple Silicon) กดคัดลอกลิงก์เพื่อส่งไปเปิดบนเครื่อง Mac ได้เลย</span></p>
+      <button type="button" class="mobile-copy-btn" data-copy="https://learn57130.github.io/languagly-site/install.html">
+        <span class="lang-en">Copy link for your Mac</span><span class="lang-th" lang="th">คัดลอกลิงก์ไปเปิดบน Mac</span>
+      </button>
+    </div>
+  </section>
+
   <section id="quick-install" style="padding-top: 12px; padding-bottom: 18px;">
     <div class="quick-card">
       <span class="quick-badge">
@@ -892,8 +932,8 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
         <span class="lang-th" lang="th">ติดตั้งด้วยคำสั่งเดียว (แนะนำ)</span>
       </h3>
       <p>
-        <span class="lang-en">Checks Apple Silicon + macOS 15+, downloads <code>Languagly-2.40.0.zip</code>, verifies its SHA-256 checksum, installs to <code>/Applications/Languagly.app</code>, and opens it — skipping the macOS 15 Gatekeeper prompt automatically.</span>
-        <span class="lang-th" lang="th">ตรวจสอบชิป Apple Silicon + macOS 15+, ดาวน์โหลด <code>Languagly-2.40.0.zip</code>, ตรวจ SHA-256 checksum, ติดตั้งไปที่ <code>/Applications/Languagly.app</code> และเปิดแอปให้ทันทีโดยไม่ติดหน้าต่างบล็อกของ Sequoia</span>
+        <span class="lang-en">Checks Apple Silicon + macOS 15+, downloads <code>Languagly-2.40.0.zip</code>, verifies its SHA-256 checksum, installs to <code>/Applications/Languagly.app</code>, opens the app, and brings up Accessibility settings automatically on first install.</span>
+        <span class="lang-th" lang="th">ตรวจสอบชิป Apple Silicon + macOS 15+, ดาวน์โหลด <code>Languagly-2.40.0.zip</code>, ตรวจ SHA-256 checksum, ติดตั้งไปที่ <code>/Applications/Languagly.app</code> และเปิดหน้าตั้งค่า Accessibility ให้อัตโนมัติในการติดตั้งครั้งแรก</span>
       </p>
       <div class="cmd-box">
         <code>curl -fsSL https://learn57130.github.io/languagly-site/install.sh | sh</code>
@@ -1244,14 +1284,14 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
             <span class="lang-th" lang="th">หากต้องการลบทั้งหมด (รวมโมเดล Buddy ~2.05 GB และประวัติ) ให้ปิด Languagly จากแถบเมนูแล้วรัน:</span>
           </p>
           <div class="cmd-box">
-            <code>rm -rf "/Applications/Languagly.app" "$HOME/Library/Application Support/Translator"</code>
-            <button type="button" class="copy-btn" data-copy='rm -rf "/Applications/Languagly.app" "$HOME/Library/Application Support/Translator"'>
+            <code>curl -fsSL https://learn57130.github.io/languagly-site/install.sh | sh -s -- --uninstall --purge</code>
+            <button type="button" class="copy-btn" data-copy="curl -fsSL https://learn57130.github.io/languagly-site/install.sh | sh -s -- --uninstall --purge">
               <span class="lang-en">Copy</span><span class="lang-th" lang="th">คัดลอก</span>
             </button>
           </div>
           <p style="font-size:13.5px;color:var(--ink-faint);">
-            <span class="lang-en">The data folder keeps the original internal name <code>Translator</code> on purpose so upgrades never lose your Accessibility grant or saved settings.</span>
-            <span class="lang-th" lang="th">โฟลเดอร์ข้อมูลใช้ชื่อเดิมว่า <code>Translator</code> เพื่อไม่ให้สิทธิ์ Accessibility และค่าที่ตั้งไว้หายตอนอัปเดต</span>
+            <span class="lang-en">Drop <code>--purge</code> to remove only the app while keeping your history and Buddy model. The data folder keeps the original internal name <code>Translator</code> on purpose so upgrades never lose your Accessibility grant or saved settings.</span>
+            <span class="lang-th" lang="th">เอา <code>--purge</code> ออกถ้าต้องการลบเฉพาะตัวแอปแต่เก็บประวัติและโมเดลไว้ โฟลเดอร์ข้อมูลใช้ชื่อเดิมว่า <code>Translator</code> เพื่อไม่ให้สิทธิ์ Accessibility และค่าที่ตั้งไว้หายตอนอัปเดต</span>
           </p>
         </div>
       </details>
@@ -1288,7 +1328,7 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
     document.documentElement.dataset.lang = next;
     document.documentElement.lang = next;
     langBtns.forEach(b => b.setAttribute("aria-pressed", String(b.dataset.langBtn === next)));
-    try { localStorage.setItem("lg-install-lang", next); } catch {}
+    try { localStorage.setItem("lg-lang", next); } catch {}
   };
   langBtns.forEach(b => b.addEventListener("click", () => setLang(b.dataset.langBtn)));
   setLang(document.documentElement.dataset.lang || "en");

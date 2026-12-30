@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install Languagly — Private Beta Guide</title>
-<meta name="description" content="Step-by-step installation guide for the Languagly private beta on macOS 15 Sequoia and Apple Silicon (English and Thai).">
+<title>Install Languagly — Open Mac Beta Guide</title>
+<meta name="description" content="Step-by-step installation guide for the Languagly open Mac beta on macOS 15 Sequoia and Apple Silicon — one-line install, AI agent security audit &amp; scan prompt, or manual steps (English and Thai).">
 <meta name="theme-color" content="#1554e8">
-<meta property="og:title" content="Install Languagly — Private Beta Guide">
-<meta property="og:description" content="Set up Languagly on your Mac in two minutes. Covers macOS 15 Sequoia first launch, Accessibility, Buddy 1.0 download, and quick verification.">
+<meta property="og:title" content="Install Languagly — Open Mac Beta Guide">
+<meta property="og:description" content="Set up Languagly on your Mac in two minutes — one-line install, AI agent security audit &amp; scan prompt, Accessibility setup, and quick test.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://learn57130.github.io/languagly-site/install.html">
 <meta property="og:image" content="https://learn57130.github.io/languagly-site/og-image.png">
@@ -798,6 +798,87 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
   cursor: pointer;
   width: 100%;
 }
+/* AI Agent verify, scan & install card */
+.agent-card {
+  background: linear-gradient(135deg, #f3f7ff 0%, #ffffff 55%, #eefaf4 100%);
+  border: 2.5px solid var(--ink-line);
+  border-radius: 24px;
+  box-shadow: 7px 7px 0 var(--ink-line);
+  padding: 24px 28px;
+  margin-top: 20px;
+  color: #13254f;
+}
+.agent-card h3 { font-size: 22px; margin-bottom: 6px; color: #13254f; }
+.agent-card p { margin: 0 0 12px; color: #3a4a72; font-size: 15px; }
+.agent-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  background: #ddf6e8;
+  color: #12784a;
+  border: 1.5px solid var(--ink-line);
+  border-radius: 999px;
+  padding: 2px 10px;
+  margin-bottom: 10px;
+}
+.prompt-box {
+  background: #161822;
+  color: #eef2ff;
+  border: 2px solid var(--ink-line);
+  border-radius: 14px;
+  overflow: hidden;
+  margin: 12px 0;
+}
+.prompt-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 14px;
+  background: rgba(255, 255, 255, .06);
+  border-bottom: 1px solid rgba(255, 255, 255, .12);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: rgba(255, 255, 255, .72);
+  flex-wrap: wrap;
+}
+.prompt-pre {
+  margin: 0;
+  padding: 14px 16px;
+  font-family: var(--mono), var(--thai);
+  font-size: 12.5px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+  max-height: 290px;
+  overflow-y: auto;
+  color: #eef2ff;
+}
+.agent-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.agent-checks li {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #13254f;
+  background: rgba(21, 84, 232, .08);
+  border: 1px solid rgba(19, 37, 79, .18);
+  border-radius: 999px;
+  padding: 4px 11px;
+}
+.agent-note {
+  margin: 12px 0 0 !important;
+  font-size: 13px !important;
+  color: #526288 !important;
+}
 .mobile-copy-btn.copied { background: var(--green-ink); border-color: var(--ink-line); }
 @media (max-width: 780px) {
   .mobile-tip { display: block; }
@@ -805,6 +886,7 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
   .hero-buddy { width: 150px; justify-self: start; }
   .prereqs, .model-grid { grid-template-columns: 1fr; }
   .step-card { grid-template-columns: 1fr; padding: 20px; }
+  .quick-card, .agent-card { padding: 20px; }
   nav.top ul { display: none; }
 }
 </style>
@@ -830,9 +912,10 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
       <div class="nav-right">
         <ul>
           <li><a href="index.html"><span class="lang-en">Overview</span><span class="lang-th" lang="th">หน้าหลัก</span></a></li>
+          <li><a href="#agent-install"><span class="lang-en">AI Agent</span><span class="lang-th" lang="th">AI Agent</span></a></li>
           <li><a href="#steps"><span class="lang-en">Steps</span><span class="lang-th" lang="th">ขั้นตอน</span></a></li>
-          <li><a href="#verify"><span class="lang-en">Quick test</span><span class="lang-th" lang="th">ทดสอบเร็ว</span></a></li>
-          <li><a href="#faq"><span class="lang-en">Troubleshooting</span><span class="lang-th" lang="th">แก้ปัญหา</span></a></li>
+          <li><a href="#verify"><span class="lang-en">Quick test</span><span class="lang-th" lang="th">ลองเทสต์</span></a></li>
+          <li><a href="#faq"><span class="lang-en">FAQ</span><span class="lang-th" lang="th">แก้ปัญหา</span></a></li>
         </ul>
         <div class="lang-toggle" role="group" aria-label="Guide language">
           <button type="button" data-lang-btn="en" aria-pressed="true">EN</button>
@@ -845,21 +928,21 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
       <div>
         <p class="eyebrow">
           <span class="lang-en">Open Mac beta · Install guide</span>
-          <span class="lang-th" lang="th">เบตาเปิดให้ลองฟรี · คู่มือติดตั้ง</span>
+          <span class="lang-th" lang="th">Mac Beta · Install Guide</span>
         </p>
         <h1>
           <span class="lang-en">Set up Languagly in <span class="hl">two minutes</span>.</span>
-          <span class="lang-th" lang="th">ติดตั้ง Languagly ใน <span class="hl">2 นาที</span></span>
+          <span class="lang-th" lang="th">Install Languagly<br>ใน <span class="hl">2&nbsp;นาที</span></span>
         </h1>
         <p class="lede">
-          <span class="lang-en">Install <code>Languagly 2.40.0</code> free on macOS 15 Sequoia or newer (Apple Silicon). Use the one-line installer below for the fastest setup — or follow the manual steps.</span>
-          <span class="lang-th" lang="th">ติดตั้ง <code>Languagly 2.40.0</code> ฟรีบน macOS 15 Sequoia ขึ้นไป (Apple Silicon) ใช้คำสั่งเดียวด้านล่างเพื่อติดตั้งแบบเร็วที่สุด หรือทำตามขั้นตอนแบบติดตั้งเองก็ได้</span>
+          <span class="lang-en">Install <code>Languagly 2.40.0</code> free on macOS 15 Sequoia or newer (Apple Silicon). Run the one-line installer, let your AI agent audit &amp; scan it first, or follow the manual steps.</span>
+          <span class="lang-th" lang="th">ลง <code>Languagly 2.40.0</code> ฟรีบน Mac (Apple Silicon · macOS 15+) รันคำสั่งเดียวใน Terminal ก็จบ หรือให้ AI Agent ช่วยเช็กโค้ดสแกนไวรัสก่อน install ก็ได้ครับ</span>
         </p>
         <div class="hero-meta">
           <span class="hero-pill">v2.40.0 beta · arm64 · macOS 15+</span>
-          <a href="index.html#beta">
-            <span class="lang-en">Join tester group (LINE) →</span>
-            <span class="lang-th" lang="th">เข้าร่วมกลุ่มผู้ทดสอบ (LINE) →</span>
+          <a href="https://discord.gg/u4fajgJy" target="_blank" rel="noopener">
+            <span class="lang-en">Join Discord (#languagly-beta) →</span>
+            <span class="lang-th" lang="th">เข้า Discord #languagly-beta →</span>
           </a>
         </div>
       </div>
@@ -877,35 +960,35 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
   <section id="prereqs" style="padding-bottom: 18px;">
     <p class="eyebrow">
       <span class="lang-en">Before you start</span>
-      <span class="lang-th" lang="th">เช็กก่อนเริ่ม</span>
+      <span class="lang-th" lang="th">Before you start · เช็กก่อนลง</span>
     </p>
     <h2>
       <span class="lang-en">Three quick checks.</span>
-      <span class="lang-th" lang="th">ตรวจ 3 อย่างสั้น ๆ</span>
+      <span class="lang-th" lang="th">เช็ก Spec 3 อย่างสั้น ๆ</span>
     </h2>
     <div class="prereqs">
       <div class="pcard">
-        <span class="tag"><span class="lang-en">Required</span><span class="lang-th" lang="th">จำเป็น</span></span>
+        <span class="tag"><span class="lang-en">Required</span><span class="lang-th" lang="th">Required</span></span>
         <h3><span class="lang-en">Apple Silicon Mac</span><span class="lang-th" lang="th">Mac ชิป Apple Silicon</span></h3>
         <p>
           <span class="lang-en">M1, M2, M3, or M4. Check <b> → About This Mac → Chip</b>. Intel Macs are not supported because the on-device model needs unified memory.</span>
-          <span class="lang-th" lang="th">M1, M2, M3 หรือ M4 เช็กได้ที่ <b> → About This Mac → Chip</b> ไม่รองรับเครื่อง Intel</span>
+          <span class="lang-th" lang="th">M1, M2, M3 หรือ M4 (MacBook / iMac / Mac mini / Mac Studio) เช็กที่ <b> → About This Mac → Chip</b> (Intel ยังไม่รองรับ)</span>
         </p>
       </div>
       <div class="pcard">
-        <span class="tag"><span class="lang-en">Required</span><span class="lang-th" lang="th">จำเป็น</span></span>
-        <h3><span class="lang-en">macOS 15 Sequoia+</span><span class="lang-th" lang="th">macOS 15 Sequoia ขึ้นไป</span></h3>
+        <span class="tag"><span class="lang-en">Required</span><span class="lang-th" lang="th">Required</span></span>
+        <h3><span class="lang-en">macOS 15 Sequoia+</span><span class="lang-th" lang="th">macOS 15+ (Sequoia)</span></h3>
         <p>
           <span class="lang-en">Apple's on-device Translation framework requires macOS 15.0 or newer. Check <b> → About This Mac → macOS</b>.</span>
-          <span class="lang-th" lang="th">จำเป็นต้องใช้ macOS 15.0 ขึ้นไปสำหรับระบบแปลภาษาบนเครื่องของ Apple</span>
+          <span class="lang-th" lang="th">ระบบ Apple Translation บนเครื่องต้องใช้ macOS 15.0 ขึ้นไป เช็กที่ <b> → About This Mac</b></span>
         </p>
       </div>
       <div class="pcard">
-        <span class="tag"><span class="lang-en">Recommended</span><span class="lang-th" lang="th">แนะนำ</span></span>
+        <span class="tag"><span class="lang-en">Recommended</span><span class="lang-th" lang="th">Recommended</span></span>
         <h3><span class="lang-en">~2.5 GB free space</span><span class="lang-th" lang="th">พื้นที่ว่าง ~2.5 GB</span></h3>
         <p>
           <span class="lang-en">For Buddy 1.0's automatic one-time download (2.05 GB). Apple Translation still works immediately even with Buddy turned off.</span>
-          <span class="lang-th" lang="th">สำหรับโมเดล Buddy 1.0 (ดาวน์โหลดครั้งเดียว 2.05 GB) ระหว่างรอหรือถ้าปิดไว้ Apple Translation ใช้ได้ทันที</span>
+          <span class="lang-th" lang="th">ไว้เก็บโมเดล Buddy 1.0 (โหลดครั้งเดียว ~2.05 GB) ระหว่างรอหรือถ้าปิดไว้ Apple Translation ก็ใช้ได้ทันที</span>
         </p>
       </div>
     </div>
@@ -913,10 +996,10 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
 
   <section id="mobile-tip-wrap" style="padding: 0;">
     <div class="mobile-tip" id="mobile-tip">
-      <b><span class="lang-en">On your phone?</span><span class="lang-th" lang="th">เปิดดูบนมือถืออยู่ใช่ไหม?</span></b>
-      <p><span class="lang-en">Languagly runs on Mac (Apple Silicon). Copy this link to open it on your Mac later.</span><span class="lang-th" lang="th">Languagly ใช้บน Mac (Apple Silicon) กดคัดลอกลิงก์เพื่อส่งไปเปิดบนเครื่อง Mac ได้เลย</span></p>
+      <b><span class="lang-en">On your phone?</span><span class="lang-th" lang="th">เปิดจากมือถืออยู่ใช่ไหม?</span></b>
+      <p><span class="lang-en">Languagly runs on Mac (Apple Silicon). Copy this link to open it on your Mac later.</span><span class="lang-th" lang="th">Languagly รันบน Mac (Apple Silicon) กด copy ลิงก์นี้ไปเปิดบน Mac ได้เลย</span></p>
       <button type="button" class="mobile-copy-btn" data-copy="https://learn57130.github.io/languagly-site/install.html">
-        <span class="lang-en">Copy link for your Mac</span><span class="lang-th" lang="th">คัดลอกลิงก์ไปเปิดบน Mac</span>
+        <span class="lang-en">Copy link for your Mac</span><span class="lang-th" lang="th">Copy ลิงก์ไปเปิดบน Mac</span>
       </button>
     </div>
   </section>
@@ -925,26 +1008,26 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
     <div class="quick-card">
       <span class="quick-badge">
         <span class="lang-en">Fastest · Skips Sequoia block</span>
-        <span class="lang-th" lang="th">เร็วที่สุด · ข้ามแจ้งเตือน Sequoia</span>
+        <span class="lang-th" lang="th">เร็วสุด · ข้ามแจ้งเตือน Sequoia</span>
       </span>
       <h3>
         <span class="lang-en">One-line installer (recommended)</span>
-        <span class="lang-th" lang="th">ติดตั้งด้วยคำสั่งเดียว (แนะนำ)</span>
+        <span class="lang-th" lang="th">One-line Install (แนะนำ)</span>
       </h3>
       <p>
         <span class="lang-en">Checks Apple Silicon + macOS 15+, downloads <code>Languagly-2.40.0.zip</code>, verifies its SHA-256 checksum, installs to <code>/Applications/Languagly.app</code>, opens the app, and brings up Accessibility settings automatically on first install.</span>
-        <span class="lang-th" lang="th">ตรวจสอบชิป Apple Silicon + macOS 15+, ดาวน์โหลด <code>Languagly-2.40.0.zip</code>, ตรวจ SHA-256 checksum, ติดตั้งไปที่ <code>/Applications/Languagly.app</code> และเปิดหน้าตั้งค่า Accessibility ให้อัตโนมัติในการติดตั้งครั้งแรก</span>
+        <span class="lang-th" lang="th">สคริปต์จะเช็ก Apple Silicon + macOS 15+, โหลด <code>Languagly-2.40.0.zip</code>, เช็ก SHA-256 checksum, ลงไว้ที่ <code>/Applications/Languagly.app</code> แล้วเปิดแอป + หน้าตั้งค่า Accessibility ให้อัตโนมัติ</span>
       </p>
       <div class="cmd-box">
         <code>curl -fsSL https://learn57130.github.io/languagly-site/install.sh | sh</code>
         <button type="button" class="copy-btn" data-copy="curl -fsSL https://learn57130.github.io/languagly-site/install.sh | sh">
-          <span class="lang-en">Copy</span><span class="lang-th" lang="th">คัดลอก</span>
+          <span class="lang-en">Copy</span><span class="lang-th" lang="th">Copy</span>
         </button>
       </div>
       <div class="quick-actions">
         <a class="dl-btn" href="https://github.com/Learn57130/languagly-updates/releases/download/v2.40.0/Languagly-2.40.0.zip">
           <span class="lang-en">Download .zip (20 MB)</span>
-          <span class="lang-th" lang="th">ดาวน์โหลด .zip (20 MB)</span>
+          <span class="lang-th" lang="th">Download .zip (20 MB)</span>
         </a>
         <a class="ghost" href="install.sh" target="_blank" rel="noopener">
           <span class="lang-en">Inspect install.sh</span>
@@ -952,24 +1035,91 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
         </a>
         <a class="ghost" href="https://github.com/Learn57130/languagly-updates/releases/tag/v2.40.0" target="_blank" rel="noopener">
           <span class="lang-en">Release notes</span>
-          <span class="lang-th" lang="th">รายละเอียดเวอร์ชัน</span>
+          <span class="lang-th" lang="th">Release notes</span>
+        </a>
+        <a class="ghost" href="#agent-install">
+          <span class="lang-en">Let AI agent scan first ↓</span>
+          <span class="lang-th" lang="th">ให้ AI Agent สแกนก่อนลง ↓</span>
         </a>
       </div>
       <details class="sha-det">
-        <summary><span class="lang-en">Verify SHA-256 checksum</span><span class="lang-th" lang="th">ดูค่า SHA-256 checksum</span></summary>
+        <summary><span class="lang-en">Verify SHA-256 checksum</span><span class="lang-th" lang="th">เช็ก SHA-256 checksum</span></summary>
         <code>e8f2cba0f93d63ed920ccc99cb177519194dad8df86dab9b058b34338ec67400</code>
       </details>
+    </div>
+
+    <div class="agent-card" id="agent-install">
+      <span class="agent-badge">Claude Code · Codex · Antigravity · Cursor</span>
+      <h3>
+        <span class="lang-en">Let your AI agent verify, scan &amp; install</span>
+        <span class="lang-th" lang="th">ให้ AI Agent เช็กโค้ด + Scan Virus แล้วค่อย Install</span>
+      </h3>
+      <p>
+        <span class="lang-en">Prefer not to run <code>curl | sh</code> blindly? Paste this prompt into your AI coding agent — it reads <code>install.sh</code> before executing, verifies the SHA-256 checksum, inspects the app bundle &amp; signature, runs a local malware / VirusTotal check, and installs only if everything passes.</span>
+        <span class="lang-th" lang="th">ไม่อยากรัน <code>curl | sh</code> แบบไม่ดูโค้ด? ก๊อป Prompt นี้ไปวางให้ AI Agent (Claude Code, Codex, Antigravity, Cursor) ช่วยอ่าน <code>install.sh</code>, เช็ก SHA-256, ตรวจ signature/bundle และ scan ไวรัสก่อน — ถ้าคลีนหมดค่อย install ให้อัตโนมัติครับ</span>
+      </p>
+      <div class="prompt-box">
+        <div class="prompt-bar">
+          <span class="lang-en">Agent audit &amp; install prompt</span>
+          <span class="lang-th" lang="th">Prompt สำหรับ AI Agent</span>
+          <button type="button" class="copy-btn lang-en" data-copy-el="agent-prompt-en"><span>Copy prompt</span></button>
+          <button type="button" class="copy-btn lang-th" data-copy-el="agent-prompt-th"><span lang="th">Copy Prompt</span></button>
+        </div>
+        <pre class="prompt-pre lang-en" id="agent-prompt-en">Before installing Languagly on my Mac, audit and scan everything first. Do NOT run `curl | sh` blindly.
+
+Installer URL: https://learn57130.github.io/languagly-site/install.sh
+Expected SHA-256 (Languagly-2.40.0.zip): e8f2cba0f93d63ed920ccc99cb177519194dad8df86dab9b058b34338ec67400
+
+Steps:
+1. Fetch and read `install.sh` WITHOUT executing it. Flag any obfuscated commands, unexpected network calls, credential/keychain/cookie access, or hidden persistence (LaunchAgents, cron, shell profile edits).
+2. Download the release `.zip` referenced in `install.sh` into a temporary folder and verify its SHA-256 matches both `install.sh` and `e8f2cba0f93d63ed920ccc99cb177519194dad8df86dab9b058b34338ec67400`.
+3. Extract `Languagly.app` inside that temp folder (do not move to `/Applications` yet) and inspect:
+   - `Contents/Info.plist` (bundle ID, LSUIElement, permissions)
+   - Code signature (`codesign -dv --verbose=4`) and entitlements (`codesign -d --entitlements -`)
+   - Bundled files/scripts and linked libraries (`otool -L`)
+   - Scan both the `.zip` and `.app` using any available local scanner (e.g. `clamscan` if installed), and check the SHA-256 against VirusTotal if you have web/API access.
+   (Note: this beta is signed with a personal Apple Development certificate and is not yet Apple-notarized.)
+4. Print a concise Pass/Fail security report covering each check above.
+5. Only if every check passes with zero suspicious findings, run the verified install into `/Applications/Languagly.app`, clear `com.apple.quarantine`, and launch it (and tell me to enable Accessibility in System Settings). If anything mismatches or looks suspicious, STOP immediately and do not install.</pre>
+        <pre class="prompt-pre lang-th" lang="th" id="agent-prompt-th">ช่วยเช็กความปลอดภัยและสแกนไวรัสก่อน install แอป Languagly บน Mac ให้หน่อย อย่ารัน `curl | sh` แบบไม่ตรวจโค้ดก่อนนะ
+
+Installer URL: https://learn57130.github.io/languagly-site/install.sh
+Expected SHA-256 (Languagly-2.40.0.zip): e8f2cba0f93d63ed920ccc99cb177519194dad8df86dab9b058b34338ec67400
+
+ขั้นตอนที่ต้องทำ:
+1. โหลดไฟล์ `install.sh` มาอ่านโค้ดก่อน (ห้ามรัน) แล้วเช็กว่ามีคำสั่งแปลก ๆ, obfuscation, ส่งข้อมูลไป URL แปลกปลอม, แอบอ่าน credential/keychain/cookie หรือแอบฝัง persistence (LaunchAgents, cron, แก้ shell profile) ไหม
+2. โหลดไฟล์ `.zip` ตามลิงก์ใน `install.sh` ลง temp folder แล้วเช็กค่า SHA-256 ให้ตรงทั้งกับใน `install.sh` และค่า `e8f2cba0f93d63ed920ccc99cb177519194dad8df86dab9b058b34338ec67400`
+3. แตกไฟล์ `Languagly.app` ใน temp folder (ยังไม่ต้องย้ายเข้า `/Applications`) แล้วตรวจ:
+   - `Contents/Info.plist` (bundle ID, LSUIElement, permissions)
+   - Code signature (`codesign -dv --verbose=4`) และ entitlements (`codesign -d --entitlements -`)
+   - ไฟล์/สคริปต์ข้างใน bundle และ linked libraries (`otool -L`)
+   - สแกนไวรัสทั้ง `.zip` และ `.app` ด้วย scanner ที่มีในเครื่อง (เช่น `clamscan` ถ้าลงไว้) และถ้าเข้าเว็บ/API ได้ช่วยเช็ก SHA-256 บน VirusTotal ให้ด้วย
+   (หมายเหตุ: ตัว Beta นี้ sign ด้วย personal Apple Development cert ยังไม่ได้ Apple-notarized)
+4. สรุปรีพอร์ตแบบ Pass/Fail สั้น ๆ เป็นภาษาไทยให้ดูก่อน
+5. ถ้าทุกข้อผ่านหมดและไม่เจออะไรน่าสงสัย ค่อย install ไปที่ `/Applications/Languagly.app`, ล้าง `com.apple.quarantine` แล้วเปิดแอปให้เลย (พร้อมเตือนให้ไปเปิด Accessibility ใน System Settings) — แต่ถ้าค่า SHA-256 ไม่ตรงหรือเจออะไรแปลก ๆ ให้หยุดทันที ห้าม install</pre>
+      </div>
+      <ul class="agent-checks">
+        <li><span class="lang-en">1. Read install.sh</span><span class="lang-th" lang="th">1. อ่านโค้ด install.sh</span></li>
+        <li><span class="lang-en">2. Verify SHA-256</span><span class="lang-th" lang="th">2. เช็ก SHA-256</span></li>
+        <li><span class="lang-en">3. Inspect bundle &amp; signature</span><span class="lang-th" lang="th">3. ตรวจ bundle &amp; signature</span></li>
+        <li><span class="lang-en">4. Malware / VirusTotal scan</span><span class="lang-th" lang="th">4. Scan virus / VirusTotal</span></li>
+        <li><span class="lang-en">5. Install only if clean</span><span class="lang-th" lang="th">5. คลีนหมดค่อย install</span></li>
+      </ul>
+      <p class="agent-note">
+        <span class="lang-en">Note: The beta uses a personal Apple Development certificate (not yet notarized with Apple). An un-notarized status is expected; SHA-256 mismatches or unexpected scripts/entitlements are not.</span>
+        <span class="lang-th" lang="th">Note: ตัว Beta ใช้ personal Apple Development cert (ยังไม่ได้ Apple-notarized) ดังนั้นถ้า agent บอกว่า not notarized ถือว่าปกติครับ แต่ถ้า SHA-256 ไม่ตรงหรือเจอ script แปลกปลอม ให้หยุดทันที</span>
+      </p>
     </div>
   </section>
 
   <section id="steps">
     <p class="eyebrow">
       <span class="lang-en">Step by step</span>
-      <span class="lang-th" lang="th">ทีละขั้นตอน</span>
+      <span class="lang-th" lang="th">Step by step · ทีละขั้น</span>
     </p>
     <h2>
       <span class="lang-en">Install &amp; first launch.</span>
-      <span class="lang-th" lang="th">ติดตั้งและเปิดใช้งานครั้งแรก</span>
+      <span class="lang-th" lang="th">Install &amp; เปิดใช้ครั้งแรก</span>
     </h2>
 
     <div class="steps">
@@ -979,17 +1129,17 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
         <div class="step-body">
           <h3>
             <span class="lang-en">Unzip and drag to Applications</span>
-            <span class="lang-th" lang="th">แตกไฟล์ .zip แล้วลากไปที่ Applications</span>
-            <span class="step-tag"><span class="lang-en">Manual only</span><span class="lang-th" lang="th">เฉพาะติดตั้งเอง</span></span>
+            <span class="lang-th" lang="th">แตกไฟล์ .zip แล้วลากเข้า Applications</span>
+            <span class="step-tag"><span class="lang-en">Manual only</span><span class="lang-th" lang="th">Manual only</span></span>
           </h3>
           <ol class="step-list">
             <li>
               <span class="lang-en">Download <a href="https://github.com/Learn57130/languagly-updates/releases/download/v2.40.0/Languagly-2.40.0.zip"><code>Languagly-2.40.0.zip</code></a> and double-click it to extract <b>Languagly.app</b>.</span>
-              <span class="lang-th" lang="th">ดาวน์โหลด <a href="https://github.com/Learn57130/languagly-updates/releases/download/v2.40.0/Languagly-2.40.0.zip"><code>Languagly-2.40.0.zip</code></a> แล้วดับเบิลคลิกเพื่อแตกออกมาเป็นแอป <b>Languagly.app</b></span>
+              <span class="lang-th" lang="th">โหลด <a href="https://github.com/Learn57130/languagly-updates/releases/download/v2.40.0/Languagly-2.40.0.zip"><code>Languagly-2.40.0.zip</code></a> แล้ว double-click เพื่อแตกไฟล์เป็น <b>Languagly.app</b></span>
             </li>
             <li>
               <span class="lang-en">Drag <b>Languagly.app</b> into your <b>Applications</b> folder (<code>/Applications</code>). Avoid running it straight from Downloads so Accessibility permissions and future updates stay attached.</span>
-              <span class="lang-th" lang="th">ลาก <b>Languagly.app</b> ไปวางในโฟลเดอร์ <b>Applications</b> (อย่าเปิดจาก Downloads โดยตรง เพื่อให้สิทธิ์ Accessibility และการอัปเดตในอนาคตทำงานได้ปกติ)</span>
+              <span class="lang-th" lang="th">ลาก <b>Languagly.app</b> ไปวางในโฟลเดอร์ <b>Applications</b> (อย่ารันจาก Downloads ตรง ๆ เพื่อให้สิทธิ์ Accessibility กับ auto-update ไม่หลุด)</span>
             </li>
           </ol>
         </div>
@@ -1001,12 +1151,12 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
         <div class="step-body">
           <h3>
             <span class="lang-en">Allow first launch on macOS 15 Sequoia</span>
-            <span class="lang-th" lang="th">อนุญาตการเปิดครั้งแรกบน macOS 15 Sequoia</span>
-            <span class="step-tag"><span class="lang-en">Manual only</span><span class="lang-th" lang="th">เฉพาะติดตั้งเอง</span></span>
+            <span class="lang-th" lang="th">กด Allow ครั้งแรกบน macOS 15 Sequoia</span>
+            <span class="step-tag"><span class="lang-en">Manual only</span><span class="lang-th" lang="th">Manual only</span></span>
           </h3>
           <div class="callout">
-            <span class="lang-en"><b>Why macOS blocks the first open:</b> The private beta is signed with a personal development certificate and is not notarized with Apple yet. macOS 15 Sequoia removed the old right-click → Open bypass, so use either method below once.</span>
-            <span class="lang-th" lang="th"><b>ทำไม macOS ถึงบล็อกการเปิดครั้งแรก:</b> เวอร์ชันเบตาส่วนตัวนี้ยังไม่ได้ผ่านการ Notarize กับ Apple และ macOS 15 Sequoia เอาปุ่มคลิกขวา → Open แบบเก่าออกไปแล้ว เลือกใช้วิธีใดวิธีหนึ่งด้านล่างเพียงครั้งเดียว</span>
+            <span class="lang-en"><b>Why macOS blocks the first open:</b> The beta is signed with a personal development certificate and is not notarized with Apple yet. macOS 15 Sequoia removed the old right-click → Open bypass, so use either method below once.</span>
+            <span class="lang-th" lang="th"><b>ทำไม macOS บล็อกตอนเปิดครั้งแรก:</b> ตัว Beta นี้ยังไม่ได้ Apple-notarized (sign ด้วย personal cert) และ macOS 15 Sequoia เอาท่าคลิกขวา → Open ออกไปแล้ว ทำตามวิธีใดวิธีหนึ่งด้านล่างแค่ครั้งเดียวพอครับ</span>
           </div>
 
           <div class="tabs" role="tablist" aria-label="First launch method">
@@ -1016,7 +1166,7 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
             </button>
             <button type="button" role="tab" id="gate-tab-cli" aria-selected="false" aria-controls="gate-panel-cli" tabindex="-1" data-tab="cli">
               <span class="lang-en">Terminal (1 command)</span>
-              <span class="lang-th" lang="th">Terminal (คำสั่งเดียว)</span>
+              <span class="lang-th" lang="th">Terminal (1 command)</span>
             </button>
           </div>
 
@@ -1024,15 +1174,15 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
             <ol class="step-list">
               <li>
                 <span class="lang-en">Double-click <b>Languagly</b> inside Applications. When macOS warns <i>“Apple could not verify Languagly”</i>, click <b>Done</b> (do <b>not</b> click Move to Trash).</span>
-                <span class="lang-th" lang="th">ดับเบิลคลิก <b>Languagly</b> ใน Applications เมื่อ macOS แจ้งเตือนว่าไม่สามารถตรวจสอบแอปได้ ให้กด <b>Done</b> (อย่ากด Move to Trash)</span>
+                <span class="lang-th" lang="th">double-click <b>Languagly</b> ใน Applications พอ macOS เด้งเตือนให้กด <b>Done</b> (อย่ากด Move to Trash นะครับ)</span>
               </li>
               <li>
                 <span class="lang-en">Open <b>System Settings → Privacy &amp; Security</b> and scroll down to <b>Security</b>.</span>
-                <span class="lang-th" lang="th">เปิด <b>System Settings → Privacy &amp; Security</b> แล้วเลื่อนลงมาที่หัวข้อ <b>Security</b></span>
+                <span class="lang-th" lang="th">เข้า <b>System Settings → Privacy &amp; Security</b> แล้ว scroll ลงมาตรงหัวข้อ <b>Security</b></span>
               </li>
               <li>
                 <span class="lang-en">Click <b>Open Anyway</b> next to <i>“Languagly was blocked to protect your Mac”</i>, then confirm with Touch ID or your Mac password.</span>
-                <span class="lang-th" lang="th">กดปุ่ม <b>Open Anyway</b> ข้างข้อความ Languagly was blocked แล้วใส่รหัสผ่าน Mac หรือ Touch ID เพื่อยืนยัน</span>
+                <span class="lang-th" lang="th">กด <b>Open Anyway</b> ข้างข้อความ Languagly was blocked แล้ว confirm ด้วย Touch ID หรือรหัสผ่าน Mac</span>
               </li>
             </ol>
             <div class="mac-mock" aria-hidden="true">
@@ -1052,17 +1202,17 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
           <div class="tab-panel" id="gate-panel-cli" role="tabpanel" aria-labelledby="gate-tab-cli" hidden>
             <p style="margin:0 0 8px;font-size:14.5px;color:var(--ink-soft);">
               <span class="lang-en">Run this single command in <b>Terminal</b> to clear the browser quarantine flag on <code>Languagly.app</code> and open it:</span>
-              <span class="lang-th" lang="th">รันคำสั่งนี้ใน <b>Terminal</b> เพื่อลบสถานะกักกัน (quarantine) จากเบราว์เซอร์และเปิดแอปทันที:</span>
+              <span class="lang-th" lang="th">รันคำสั่งนี้ใน <b>Terminal</b> เพื่อล้าง quarantine flag ของ <code>Languagly.app</code> แล้วเปิดแอปทันที:</span>
             </p>
             <div class="cmd-box">
               <code>xattr -dr com.apple.quarantine /Applications/Languagly.app &amp;&amp; open /Applications/Languagly.app</code>
               <button type="button" class="copy-btn" data-copy="xattr -dr com.apple.quarantine /Applications/Languagly.app && open /Applications/Languagly.app">
-                <span class="lang-en">Copy</span><span class="lang-th" lang="th">คัดลอก</span>
+                <span class="lang-en">Copy</span><span class="lang-th" lang="th">Copy</span>
               </button>
             </div>
             <p style="margin:0;font-size:13.5px;color:var(--ink-faint);">
               <span class="lang-en">Tip: If you don't want to use Terminal, use the System Settings tab instead — both have the exact same effect.</span>
-              <span class="lang-th" lang="th">หมายเหตุ: ถ้าไม่อยากใช้ Terminal ให้ใช้วิธี System Settings แทนได้เลย ผลลัพธ์เหมือนกันทุกประการ</span>
+              <span class="lang-th" lang="th">Tip: ถ้าไม่อยากแตะ Terminal ใช้แท็บ System Settings แทนได้เลย ผลเหมือนกันครับ</span>
             </p>
           </div>
         </div>
@@ -1074,11 +1224,11 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
         <div class="step-body">
           <h3>
             <span class="lang-en">Look for the cloud icon in your menu bar</span>
-            <span class="lang-th" lang="th">มองหาไอคอนก้อนเมฆบนแถบเมนูด้านบน</span>
+            <span class="lang-th" lang="th">มองหาไอคอนก้อนเมฆบน Menu Bar</span>
           </h3>
           <p>
             <span class="lang-en">Languagly is a menu-bar-only app — it <b>does not appear in your Dock</b> and does not open a big window on launch. Look at the top-right corner of your screen next to the clock, then click the cloud icon to open the popover.</span>
-            <span class="lang-th" lang="th">Languagly เป็นแอปบนแถบเมนูอย่างเดียว <b>จะไม่ขึ้นใน Dock</b> และจะไม่เปิดหน้าต่างใหญ่ขึ้นมาตอนเริ่ม ให้มองที่มุมขวาบนข้างนาฬิกาแล้วคลิกไอคอนก้อนเมฆ</span>
+            <span class="lang-th" lang="th">Languagly อยู่บน Menu Bar อย่างเดียวครับ <b>ไม่ขึ้นใน Dock</b> และไม่เปิดหน้าต่างใหญ่ตอนรัน ให้ดูมุมขวาบนข้างนาฬิกาแล้วคลิกไอคอนก้อนเมฆได้เลย</span>
           </p>
           <div class="mb-strip" aria-hidden="true">
             <span class="mb-spot"><svg width="18" height="18" style="display:inline-block"><use href="#i-cloud-outline"/></svg><span>0</span></span>
@@ -1087,7 +1237,7 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
           </div>
           <p style="margin:10px 0 0;font-size:14px;color:var(--ink-faint);">
             <span class="lang-en">Optional: Open the cloud popover → Gear icon (Settings) to enable <b>Launch at login</b> or customize your shortcuts.</span>
-            <span class="lang-th" lang="th">ทางเลือกเพิ่มเติม: คลิกไอคอนก้อนเมฆ → ไอคอนฟันเฟือง (Settings) เพื่อเปิด <b>Launch at login</b> หรือเปลี่ยนปุ่มลัด</span>
+            <span class="lang-th" lang="th">Optional: กดไอคอนก้อนเมฆ → ฟันเฟือง (Settings) เพื่อเปิด <b>Launch at login</b> หรือเปลี่ยน Shortcut ได้ตามถนัด</span>
           </p>
         </div>
       </article>
@@ -1098,20 +1248,20 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
         <div class="step-body">
           <h3>
             <span class="lang-en">Grant Accessibility permission</span>
-            <span class="lang-th" lang="th">เปิดสิทธิ์ Accessibility เพื่อให้ปุ่มลัดทำงาน</span>
+            <span class="lang-th" lang="th">เปิดสิทธิ์ Accessibility ให้ Shortcut ทำงาน</span>
           </h3>
           <p>
             <span class="lang-en">Accessibility lets <kbd>⌘T</kbd> and <kbd>⌘G</kbd> read your highlighted text in any app and lets <b>Apply correction ↵</b> / <b>Replace selection</b> paste the result straight back with native <kbd>⌘Z</kbd> Undo. Languagly only reads text when you press the shortcut — nothing is sent off your Mac.</span>
-            <span class="lang-th" lang="th">สิทธิ์ Accessibility ช่วยให้ <kbd>⌘T</kbd> และ <kbd>⌘G</kbd> อ่านข้อความที่คุณไฮไลต์ได้ในทุกแอป และทำให้ปุ่ม <b>Apply correction ↵</b> / <b>Replace selection</b> แทนที่ข้อความพร้อมกด <kbd>⌘Z</kbd> ย้อนกลับได้ Languagly จะอ่านข้อความเฉพาะตอนที่คุณกดปุ่มลัดเท่านั้น</span>
+            <span class="lang-th" lang="th">Accessibility ช่วยให้ <kbd>⌘T</kbd> / <kbd>⌘G</kbd> อ่านข้อความที่คุณ highlight ได้ทุกแอป และกด <b>Apply correction ↵</b> / <b>Replace selection</b> ทับกลับไปได้ทันที (กด <kbd>⌘Z</kbd> Undo ได้) อ่านเฉพาะตอนกดปุ่มลัดครับ ไม่ส่งข้อมูลออกนอกเครื่อง</span>
           </p>
           <ol class="step-list">
             <li>
               <span class="lang-en">Open <b>System Settings → Privacy &amp; Security → Accessibility</b>.</span>
-              <span class="lang-th" lang="th">ไปที่ <b>System Settings → Privacy &amp; Security → Accessibility</b></span>
+              <span class="lang-th" lang="th">เปิด <b>System Settings → Privacy &amp; Security → Accessibility</b></span>
             </li>
             <li>
               <span class="lang-en">Switch <b>Languagly</b> <b>ON</b> (if updating from an older copy, toggle it OFF and back ON once).</span>
-              <span class="lang-th" lang="th">เปิดสวิตช์ <b>Languagly</b> ให้เป็น <b>ON</b> (ถ้าเคยติดตั้งเวอร์ชันเก่าไว้ ให้ปิดแล้วเปิดใหม่อีกครั้ง)</span>
+              <span class="lang-th" lang="th">เปิดสวิตช์ <b>Languagly</b> เป็น <b>ON</b> (ถ้าอัปเดตทับเวอร์ชันเก่า ลองปิดแล้วเปิดใหม่อีกรอบครับ)</span>
             </li>
           </ol>
           <div class="mac-mock" aria-hidden="true">
@@ -1128,7 +1278,7 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
           </div>
           <div class="callout info" style="margin-bottom:0;margin-top:12px;">
             <span class="lang-en"><b>Prefer not to grant Accessibility?</b> You can still click the menu-bar cloud to type/paste, or right-click selected text → <b>Services → Translate</b>.</span>
-            <span class="lang-th" lang="th"><b>ไม่อยากเปิดสิทธิ์ Accessibility?</b> คุณยังคลิกไอคอนก้อนเมฆเพื่อพิมพ์/วางข้อความ หรือคลิกขวาที่ข้อความ → <b>Services → Translate</b> ได้ตามปกติ</span>
+            <span class="lang-th" lang="th"><b>ไม่อยากเปิด Accessibility?</b> ก็ยังคลิกก้อนเมฆบน Menu Bar เพื่อพิมพ์/วางข้อความ หรือคลิกขวา → <b>Services → Translate</b> ได้เหมือนเดิมครับ</span>
           </div>
         </div>
       </article>
@@ -1139,21 +1289,21 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
         <div class="step-body">
           <h3>
             <span class="lang-en">Let the one-time on-device models finish</span>
-            <span class="lang-th" lang="th">รอโมเดลบนเครื่องดาวน์โหลดเสร็จครั้งเดียว</span>
+            <span class="lang-th" lang="th">รอโมเดล Local โหลดเสร็จครั้งเดียว</span>
           </h3>
           <div class="model-grid">
             <div class="mini-info">
-              <b><span class="lang-en">Apple Translation language pack</span><span class="lang-th" lang="th">ชุดภาษาของ Apple Translation</span></b>
+              <b><span class="lang-en">Apple Translation language pack</span><span class="lang-th" lang="th">Language pack ของ Apple Translation</span></b>
               <p>
                 <span class="lang-en">The first time you translate English ↔ Thai, macOS shows Apple's own download prompt. Let it finish once — afterwards Apple Translation works offline.</span>
-                <span class="lang-th" lang="th">ครั้งแรกที่แปลอังกฤษ ↔ ไทย macOS จะขึ้นหน้าต่างให้โหลดชุดภาษา รอจนเสร็จครั้งเดียว จากนั้นจะใช้งานออฟไลน์ได้ตลอด</span>
+                <span class="lang-th" lang="th">ครั้งแรกที่แปล EN ↔ TH macOS จะเด้งให้โหลด language pack รอจบครั้งเดียว หลังจากนั้นใช้ offline ได้ตลอดเลย</span>
               </p>
             </div>
             <div class="mini-info">
-              <b><span class="lang-en">Buddy 1.0 (2.05 GB, automatic)</span><span class="lang-th" lang="th">Buddy 1.0 (2.05 GB อัตโนมัติ)</span></b>
+              <b><span class="lang-en">Buddy 1.0 (2.05 GB, automatic)</span><span class="lang-th" lang="th">Buddy 1.0 (~2.05 GB · Auto-download)</span></b>
               <p>
                 <span class="lang-en">On a new install, Buddy downloads in the background while Apple works right away. Open <b>Settings → AI model</b> to check progress, cancel, or turn it off anytime.</span>
-                <span class="lang-th" lang="th">ในการติดตั้งใหม่ Buddy จะโหลดในพื้นหลังอัตโนมัติระหว่างที่ Apple แปลได้ทันที ดูความคืบหน้าหรือยกเลิกได้ที่ <b>Settings → AI model</b></span>
+                <span class="lang-th" lang="th">เปิดแอปครั้งแรก Buddy จะ auto-download ใน background ให้เอง ระหว่างรอ Apple ก็แปลได้ทันที เช็ก progress หรือ cancel ได้ใน <b>Settings → AI model</b></span>
               </p>
             </div>
           </div>
@@ -1167,13 +1317,13 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
           <div class="check-head">
             <h3 style="margin:0;">
               <span class="lang-en">30-second quick test</span>
-              <span class="lang-th" lang="th">ทดสอบเร็ว ๆ ใน 30 วินาที</span>
+              <span class="lang-th" lang="th">ลองเทสต์ไว ๆ ใน 30 วิ</span>
             </h3>
             <span class="check-count" id="check-count">0 / 3</span>
           </div>
           <p>
             <span class="lang-en">Try these three actions in Notes, Slack, or any text editor and tick them off:</span>
-            <span class="lang-th" lang="th">ลองทำ 3 อย่างนี้ใน Notes, Slack หรือแอปพิมพ์ข้อความใดก็ได้แล้วติ๊กถูก:</span>
+            <span class="lang-th" lang="th">ลองกด 3 อย่างนี้ใน Notes, Slack หรือแอปไหนก็ได้แล้วติ๊กเช็กดูครับ:</span>
           </p>
           <div class="check-list">
             <label class="check-item">
@@ -1182,27 +1332,27 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
                 <b><span class="lang-en">Translate with <kbd>⌘T</kbd></span><span class="lang-th" lang="th">แปลด้วย <kbd>⌘T</kbd></span></b>
                 <span>
                   <span class="lang-en">Select <code>Sorry, I'm running a bit late for our meeting.</code> and press <kbd>⌘T</kbd>. Buddy and Apple cards should appear side by side.</span>
-                  <span class="lang-th" lang="th">ไฮไลต์ <code>Sorry, I'm running a bit late for our meeting.</code> แล้วกด <kbd>⌘T</kbd> ควรเห็นการ์ดของ Buddy และ Apple ขึ้นมาคู่กัน</span>
+                  <span class="lang-th" lang="th">ลากคลุม <code>Sorry, I'm running a bit late for our meeting.</code> แล้วกด <kbd>⌘T</kbd> จะเห็นการ์ด Buddy กับ Apple เด้งมาคู่กัน</span>
                 </span>
               </div>
             </label>
             <label class="check-item">
               <input type="checkbox" data-verify>
               <div>
-                <b><span class="lang-en">Proofread &amp; Undo (<kbd>⌘G</kbd> → <kbd>↵</kbd> → <kbd>⌘Z</kbd>)</span><span class="lang-th" lang="th">ตรวจแก้และย้อนกลับ (<kbd>⌘G</kbd> → <kbd>↵</kbd> → <kbd>⌘Z</kbd>)</span></b>
+                <b><span class="lang-en">Proofread &amp; Undo (<kbd>⌘G</kbd> → <kbd>↵</kbd> → <kbd>⌘Z</kbd>)</span><span class="lang-th" lang="th">เช็ก Grammar + Undo (<kbd>⌘G</kbd> → <kbd>↵</kbd> → <kbd>⌘Z</kbd>)</span></b>
                 <span>
                   <span class="lang-en">Type <code>My colleague speak Thai.</code>, select it, press <kbd>⌘G</kbd>, click <b>Apply correction ↵</b>, then press <kbd>⌘Z</kbd> to verify native Undo.</span>
-                  <span class="lang-th" lang="th">พิมพ์ <code>My colleague speak Thai.</code> ไฮไลต์แล้วกด <kbd>⌘G</kbd> กด <b>Apply correction ↵</b> แล้วลองกด <kbd>⌘Z</kbd> เพื่อดูการย้อนกลับ</span>
+                  <span class="lang-th" lang="th">พิมพ์ <code>My colleague speak Thai.</code> คลุมแล้วกด <kbd>⌘G</kbd> → กด <b>Apply correction ↵</b> แก้ทับ แล้วลองกด <kbd>⌘Z</kbd> undo กลับดู</span>
                 </span>
               </div>
             </label>
             <label class="check-item">
               <input type="checkbox" data-verify>
               <div>
-                <b><span class="lang-en">Single-word lookup &amp; Examples</span><span class="lang-th" lang="th">เปิดคำศัพท์และตัวอย่างประโยค</span></b>
+                <b><span class="lang-en">Single-word lookup &amp; Examples</span><span class="lang-th" lang="th">เช็กคำศัพท์ + Examples</span></b>
                 <span>
                   <span class="lang-en">Select <code>overlooking</code> and press <kbd>⌘T</kbd>. Open <b>Examples</b> and tap a line to reveal the hidden Thai translation.</span>
-                  <span class="lang-th" lang="th">ไฮไลต์คำว่า <code>overlooking</code> แล้วกด <kbd>⌘T</kbd> เปิดหัวข้อ <b>Examples</b> แล้วแตะเพื่อดูคำแปลภาษาไทย</span>
+                  <span class="lang-th" lang="th">คลุมคำว่า <code>overlooking</code> แล้วกด <kbd>⌘T</kbd> กางเมนู <b>Examples</b> แล้วคลิกดูคำแปลภาษาไทยที่ซ่อนอยู่</span>
                 </span>
               </div>
             </label>
@@ -1211,7 +1361,7 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
             <svg width="34" height="34" viewBox="4 6 98 98" aria-hidden="true" style="flex:none"><rect x="4" y="6" width="98" height="98" rx="24" fill="url(#skyTile)"/><use href="#tail" fill="#fff"/><use href="#cloud" fill="#fff"/><use href="#faceProud"/></svg>
             <span>
               <span class="lang-en">All set! Buddy is ready whenever you need it.</span>
-              <span class="lang-th" lang="th">เรียบร้อยแล้ว! Buddy พร้อมช่วยคุณทุกเมื่อ</span>
+              <span class="lang-th" lang="th">พร้อมใช้งานแล้วครับ! เจอปัญหาอะไรทักใน #languagly-beta ได้ตลอด</span>
             </span>
           </div>
         </div>
@@ -1222,23 +1372,23 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
   <section id="faq" style="padding-top: 20px;">
     <p class="eyebrow">
       <span class="lang-en">Troubleshooting &amp; uninstall</span>
-      <span class="lang-th" lang="th">แก้ปัญหาและถอนการติดตั้ง</span>
+      <span class="lang-th" lang="th">FAQ &amp; Uninstall</span>
     </p>
     <h2>
       <span class="lang-en">Common questions.</span>
-      <span class="lang-th" lang="th">คำถามที่พบบ่อย</span>
+      <span class="lang-th" lang="th">คำถามที่เจอบ่อย</span>
     </h2>
 
     <div class="faq">
       <details name="faq">
         <summary>
           <span class="lang-en">I opened Languagly, but no window appeared.</span>
-          <span class="lang-th" lang="th">เปิด Languagly แล้ว แต่ไม่มีหน้าต่างเด้งขึ้นมา</span>
+          <span class="lang-th" lang="th">เปิด Languagly แล้วไม่เห็นหน้าต่างเด้งขึ้นมา</span>
         </summary>
         <div class="ans">
           <p>
             <span class="lang-en">That's normal — Languagly runs strictly in the top-right menu bar with no Dock icon. If your menu bar is crowded on a MacBook with a notch, close or rearrange one item to make room for the cloud icon.</span>
-            <span class="lang-th" lang="th">ปกติครับ — Languagly ทำงานเฉพาะบนแถบเมนูมุมขวาบนและไม่มีไอคอนใน Dock ถ้าแถบเมนูแน่นจนไอคอนถูกบังหลังรอยบาก (Notch) ลองซ่อนไอคอนอื่นสักตัวเพื่อให้เห็นไอคอนก้อนเมฆ</span>
+            <span class="lang-th" lang="th">ปกติครับ — Languagly รันอยู่บน Menu Bar มุมขวาบนอย่างเดียว ไม่มีไอคอนใน Dock ถ้าบน MacBook มี notch แล้วไอคอนโดนบัง ลองซ่อนไอคอนอื่นสักตัวเพื่อให้เห็นก้อนเมฆครับ</span>
           </p>
         </div>
       </details>
@@ -1246,12 +1396,12 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
       <details name="faq">
         <summary>
           <span class="lang-en"><kbd>⌘T</kbd> or <kbd>⌘G</kbd> does nothing (or keeps asking for Accessibility).</span>
-          <span class="lang-th" lang="th">กด <kbd>⌘T</kbd> หรือ <kbd>⌘G</kbd> แล้วไม่ทำงาน (หรือขึ้นถาม Accessibility ซ้ำ)</span>
+          <span class="lang-th" lang="th">กด <kbd>⌘T</kbd> หรือ <kbd>⌘G</kbd> ไม่ติด (หรือเด้งถาม Accessibility ซ้ำ)</span>
         </summary>
         <div class="ans">
           <p>
             <span class="lang-en">Open <b>System Settings → Privacy &amp; Security → Accessibility</b> and confirm <b>Languagly</b> is ON. If you replaced an older copy, toggle it OFF and back ON, then relaunch Languagly. If another app already uses <kbd>⌘T</kbd> or <kbd>⌘G</kbd>, you can pick new shortcuts in Settings.</span>
-            <span class="lang-th" lang="th">ตรวจสอบว่า <b>Languagly</b> เปิดเป็น ON ใน <b>System Settings → Privacy &amp; Security → Accessibility</b> หากเคยอัปเดตทับเวอร์ชันเก่าให้ลองปิดแล้วเปิดใหม่หนึ่งครั้ง หากปุ่มลัดชนกับแอปอื่น สามารถเปลี่ยนปุ่มลัดได้ใน Settings</span>
+            <span class="lang-th" lang="th">เช็กว่า <b>Languagly</b> เป็น ON ใน <b>System Settings → Privacy &amp; Security → Accessibility</b> ถ้าเคยลงทับตัวเก่า ลองปิด-เปิดใหม่ทีนึงแล้วรีแอป ถ้า Shortcut ชนกับแอปอื่น เข้าไปเปลี่ยนปุ่มใน Settings ได้เลยครับ</span>
           </p>
         </div>
       </details>
@@ -1259,12 +1409,12 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
       <details name="faq">
         <summary>
           <span class="lang-en">Apply correction / Replace selection didn't paste in a specific app.</span>
-          <span class="lang-th" lang="th">กด Apply correction / Replace selection แล้วไม่วางข้อความในบางแอป</span>
+          <span class="lang-th" lang="th">กด Apply correction / Replace selection แล้วไม่แทนที่ข้อความในบางแอป</span>
         </summary>
         <div class="ans">
           <p>
             <span class="lang-en">Some read-only views or custom web inputs block macOS Accessibility replacement. Use the <b>Copy</b> button on the card and paste with <kbd>⌘V</kbd>. You can also enable opt-in auto-apply under <b>Settings → Replacement</b>.</span>
-            <span class="lang-th" lang="th">ช่องข้อความแบบอ่านอย่างเดียวหรือเว็บแอปบางตัวไม่อนุญาตให้แก้ไขผ่าน Accessibility ให้ใช้ปุ่ม <b>Copy</b> แล้ววางด้วย <kbd>⌘V</kbd> แทนได้ และสามารถเปิดโหมดแทนที่อัตโนมัติได้ที่ <b>Settings → Replacement</b></span>
+            <span class="lang-th" lang="th">พวกช่อง read-only หรือ web app บางตัวบล็อกการแก้ผ่าน Accessibility ให้กดปุ่ม <b>Copy</b> แล้ววางด้วย <kbd>⌘V</kbd> แทนได้เลย ส่วนโหมด auto-apply เข้าไปเปิดได้ที่ <b>Settings → Replacement</b> ครับ</span>
           </p>
         </div>
       </details>
@@ -1272,26 +1422,26 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
       <details name="faq">
         <summary>
           <span class="lang-en">How do I back up my data or completely uninstall Languagly?</span>
-          <span class="lang-th" lang="th">สำรองข้อมูลหรือลบ Languagly ออกให้หมดได้อย่างไร?</span>
+          <span class="lang-th" lang="th">อยาก Backup ข้อมูล หรือ Uninstall ทิ้งหมดทำยังไง?</span>
         </summary>
         <div class="ans">
           <p>
             <span class="lang-en">Before uninstalling, you can export everything as a single JSON backup from <b>Settings</b>. Restoring later merges without deleting newer work.</span>
-            <span class="lang-th" lang="th">ก่อนลบแอป สามารถส่งออกข้อมูลทั้งหมดเป็นไฟล์ JSON ได้จาก <b>Settings</b> และเวลานำเข้ากลับจะรวมข้อมูลโดยไม่ลบของใหม่</span>
+            <span class="lang-th" lang="th">ก่อนลบสามารถ export backup เป็นไฟล์ JSON ได้ใน <b>Settings</b> เวลา restore ทีหลังจะ merge เข้ากับของใหม่ให้ ไม่ทับข้อมูลหายครับ</span>
           </p>
           <p>
             <span class="lang-en">To uninstall completely (including the ~2.05 GB Buddy model and history), quit Languagly from the menu bar and run:</span>
-            <span class="lang-th" lang="th">หากต้องการลบทั้งหมด (รวมโมเดล Buddy ~2.05 GB และประวัติ) ให้ปิด Languagly จากแถบเมนูแล้วรัน:</span>
+            <span class="lang-th" lang="th">ถ้าอยาก uninstall ออกเกลี้ยง (รวมโมเดล Buddy ~2.05 GB และ history) ปิดแอปจาก Menu Bar แล้วรัน:</span>
           </p>
           <div class="cmd-box">
             <code>curl -fsSL https://learn57130.github.io/languagly-site/install.sh | sh -s -- --uninstall --purge</code>
             <button type="button" class="copy-btn" data-copy="curl -fsSL https://learn57130.github.io/languagly-site/install.sh | sh -s -- --uninstall --purge">
-              <span class="lang-en">Copy</span><span class="lang-th" lang="th">คัดลอก</span>
+              <span class="lang-en">Copy</span><span class="lang-th" lang="th">Copy</span>
             </button>
           </div>
           <p style="font-size:13.5px;color:var(--ink-faint);">
             <span class="lang-en">Drop <code>--purge</code> to remove only the app while keeping your history and Buddy model. The data folder keeps the original internal name <code>Translator</code> on purpose so upgrades never lose your Accessibility grant or saved settings.</span>
-            <span class="lang-th" lang="th">เอา <code>--purge</code> ออกถ้าต้องการลบเฉพาะตัวแอปแต่เก็บประวัติและโมเดลไว้ โฟลเดอร์ข้อมูลใช้ชื่อเดิมว่า <code>Translator</code> เพื่อไม่ให้สิทธิ์ Accessibility และค่าที่ตั้งไว้หายตอนอัปเดต</span>
+            <span class="lang-th" lang="th">ตัด <code>--purge</code> ออกถ้าอยากลบแค่ตัวแอปแต่เก็บ history กับโมเดลไว้ โฟลเดอร์ข้อมูลใช้ชื่อเดิมว่า <code>Translator</code> เพื่อไม่ให้สิทธิ์ Accessibility และ settings หลุดเวลาอัปเดตครับ</span>
           </p>
         </div>
       </details>
@@ -1306,7 +1456,7 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
         <a class="brand" href="index.html"><img src="icon.svg" alt="" width="32" height="32">Languagly</a>
         <p class="by">by Learn Level UP</p>
         <a class="social" href="https://www.facebook.com/profile.php?id=61574321326810" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.41 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.5c-1.5 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07"/></svg>Learn Level UP on Facebook</a>
-        <p><a href="index.html">← Back to overview</a> · <a href="index.html#beta">Private beta registration</a></p>
+        <p><a href="index.html">← Back to overview</a> · <a href="index.html#beta">Register Beta (~25 s)</a> · <a href="https://discord.gg/u4fajgJy" target="_blank" rel="noopener">Discord #languagly-beta</a></p>
       </div>
       <div>
         <p>Buddy 1.0 is a modified version of Gemma 4 E2B. Gemma is provided under and subject to the <a href="https://ai.google.dev/gemma/terms">Gemma Terms of Use</a> and the <a href="https://ai.google.dev/gemma/prohibited_use_policy">Prohibited Use Policy</a>. The weights are not bundled: the app downloads Buddy 1.0 from <a href="https://huggingface.co/Learn57130/buddy-1.0">Hugging Face</a> at one pinned version.</p>
@@ -1363,25 +1513,24 @@ footer .social svg { width: 18px; height: 18px; fill: #1877f2; flex: none; }
     });
   });
 
-  // Copy buttons
-  $$("[data-copy]").forEach(btn => btn.addEventListener("click", () => {
-    const enSpan = $(".lang-en", btn);
-    const thSpan = $(".lang-th", btn);
-    const prevEn = enSpan ? enSpan.textContent : "";
-    const prevTh = thSpan ? thSpan.textContent : "";
+  // Copy buttons (supports inline data-copy and element-ref data-copy-el)
+  $$("[data-copy], [data-copy-el]").forEach(btn => btn.addEventListener("click", () => {
+    const targetEl = btn.dataset.copyEl ? document.getElementById(btn.dataset.copyEl) : null;
+    const text = targetEl ? targetEl.textContent.trim() : (btn.dataset.copy || "");
+    const spans = $$("span", btn);
+    const labelTarget = spans.length ? spans : [btn];
+    const prevTexts = labelTarget.map(el => el.textContent);
     const flash = () => {
       btn.classList.add("copied");
-      if (enSpan) enSpan.textContent = "Copied";
-      if (thSpan) thSpan.textContent = "คัดลอกแล้ว";
+      labelTarget.forEach(el => { el.textContent = "Copied ✓"; });
       clearTimeout(btn._t);
       btn._t = setTimeout(() => {
         btn.classList.remove("copied");
-        if (enSpan) enSpan.textContent = prevEn;
-        if (thSpan) thSpan.textContent = prevTh;
+        labelTarget.forEach((el, i) => { el.textContent = prevTexts[i]; });
       }, 1400);
     };
     if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(btn.dataset.copy).then(flash, flash);
+      navigator.clipboard.writeText(text).then(flash, flash);
     } else {
       flash();
     }

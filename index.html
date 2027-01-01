@@ -255,8 +255,37 @@ nav.top ul a.nav-cta:hover { background: var(--sun-deep); }
 [data-mood="hmm"] .buddy-speaking { visibility: visible; }
 [data-mood="resting"] .buddy-smile { visibility: hidden; }
 [data-mood="resting"] .buddy-resting { visibility: visible; rotate: 0deg; }
-.buddy-stage.hop .buddy img { animation: buddy-hop .75s cubic-bezier(.3, .7, .3, 1) both; }
-@keyframes buddy-hop { 42% { transform: translateY(-28px) scale(1.02); } 69% { transform: scale(1.03, .97); } }
+@media (prefers-reduced-motion: no-preference) {
+  .buddy picture { transform-origin: 50% 64%; }
+  [data-mood="hello"] .buddy-smile { animation: buddy-drift 3.8s ease-in-out infinite; }
+  [data-mood="hmm"] .buddy-speaking { animation: buddy-speak 1.05s ease-in-out infinite; }
+  [data-mood="proud"]:not(.hop) .buddy-smile { animation: buddy-cheer 1.8s ease-in-out infinite; }
+  .buddy-stage.hop .buddy-smile { animation: buddy-hop .75s both; }
+}
+
+@keyframes buddy-drift {
+  0%, 100% { transform: translate3d(-6px, 0, 0) rotate(-2deg); }
+  28% { transform: translate3d(2px, -17px, 0) rotate(1deg) scale(1.015); }
+  54% { transform: translate3d(9px, -8px, 0) rotate(2deg); }
+  76% { transform: translate3d(1px, 4px, 0) rotate(0); }
+}
+@keyframes buddy-speak {
+  0%, 100% { transform: translate3d(-3px, 0, 0) rotate(-1.5deg); }
+  26% { transform: translate3d(0, -11px, 0) rotate(.5deg) scale(.985, 1.04); }
+  49% { transform: translate3d(4px, -3px, 0) rotate(1.5deg); }
+  70% { transform: translate3d(2px, -8px, 0) rotate(.5deg) scale(.99, 1.025); }
+}
+@keyframes buddy-cheer {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(-2deg); }
+  38% { transform: translate3d(0, -21px, 0) rotate(3deg) scale(1.02); }
+  68% { transform: translate3d(0, -5px, 0) rotate(-1deg); }
+}
+@keyframes buddy-hop {
+  0%, 100% { transform: translate3d(0, 0, 0); }
+  14% { transform: translate3d(0, 8px, 0) rotate(-3deg) scale(1.07, .91); animation-timing-function: ease-out; }
+  47% { transform: translate3d(0, clamp(-54px, -9vw, -34px), 0) rotate(4deg) scale(.96, 1.05); animation-timing-function: ease-in; }
+  76% { transform: translate3d(0, 6px, 0) rotate(-2deg) scale(1.06, .93); animation-timing-function: ease-out; }
+}
 
 .moods { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 8px; }
 .moods button {

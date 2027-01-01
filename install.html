@@ -290,6 +290,15 @@ nav.top ul a:hover { background: rgba(255, 255, 255, .18); opacity: 1; }
 }
 .hero-buddy { justify-self: center; width: min(220px, 100%); filter: drop-shadow(0 18px 26px rgba(5, 20, 80, .32)); }
 .hero-buddy img { display: block; width: 100%; height: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-buddy img { animation: buddy-install-drift 3.8s ease-in-out infinite; }
+}
+@keyframes buddy-install-drift {
+  0%, 100% { transform: translate3d(-3px, 0, 0) rotate(-2deg); }
+  35% { transform: translate3d(1px, -11px, 0) rotate(1deg); }
+  63% { transform: translate3d(5px, -5px, 0) rotate(2deg); }
+  84% { transform: translate3d(0, 2px, 0); }
+}
 .horizon { position: absolute; left: 0; right: 0; bottom: -1px; width: 100%; max-width: none; height: 64px; z-index: 1; }
 .horizon path { fill: var(--paper); }
 
